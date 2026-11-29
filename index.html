@@ -250,6 +250,40 @@ ul.nice li:last-child{border-bottom:0}
 ul.nice li:before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 ul.check li:before{content:"✓";background:none;color:var(--accent);top:6px;left:2px;width:auto;height:auto;font-weight:700}
 .fact{font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.4}
+/* weekly guide */
+.weekc .wknav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
+.weekc .wkno{font-family:var(--serif,inherit);font-size:22px;font-weight:700}
+.weekc .wkt{font-weight:750;font-size:17px;margin:10px 0 4px;text-align:center}
+.weekc .wks{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:9px 0;border-top:1px solid var(--line)}
+.weekc .wks .wi{font-size:19px;line-height:1.2}
+.weekc .wks b{font-size:13px;color:var(--muted);font-weight:650}
+.weekc .wks p{margin:2px 0 0;line-height:1.4}.weekc .wks p.small{margin-top:4px}
+.weekc .wks.note{background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:10px;padding:9px 6px;border-top:0;margin-top:4px}
+/* sleep / feeding map */
+.smap .ticks{display:grid;grid-template-columns:44px 1fr;font-size:10.5px;color:var(--muted);margin-bottom:2px}
+.smap .ticks .tk{position:relative;height:14px}.smap .ticks .tk span{position:absolute;transform:translateX(-50%)}
+.smap .row{display:grid;grid-template-columns:44px 1fr;align-items:start;gap:0;padding:5px 0;border-top:1px solid var(--line);cursor:pointer}
+.smap .row:first-of-type{border-top:0}
+.smap .dl{font-size:11.5px;color:var(--muted);line-height:1.15;padding-top:1px}.smap .dl b{display:block;color:var(--ink);font-size:12.5px}
+.smap .track{position:relative;height:16px;border-radius:5px;background:var(--soft);overflow:hidden}
+.smap .track i{position:absolute;top:0;bottom:0;border-radius:3px}
+.smap .track i.night{background:var(--sleep)}.smap .track i.nap{background:color-mix(in srgb,var(--sleep) 50%,transparent)}
+.smap .track i.feed{background:var(--feed);width:3px;border-radius:2px}
+.smap .track .gl{position:absolute;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--muted) 25%,transparent)}
+.smap .chips{display:flex;flex-wrap:wrap;gap:3px 4px;margin-top:4px}
+.smap .chip{font-size:11px;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--muted);font-variant-numeric:tabular-nums}
+.smap .chip b{color:var(--ink);font-weight:650}.smap .chip.night{background:color-mix(in srgb,var(--sleep) 18%,transparent)}
+.smap .chip.feed{background:color-mix(in srgb,var(--feed) 16%,transparent)}
+.smap .tot{font-size:11px;color:var(--muted);margin-left:auto;padding-left:4px;align-self:center}
+.lc{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}
+.lc text{font-size:10px;fill:var(--muted)}.lc .lv{fill:var(--ink);font-weight:700;font-size:11px}
+table.wk{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.wk th{font-size:10.5px;font-weight:600;color:var(--muted);text-align:right;padding:4px 2px;line-height:1.15}
+table.wk th:first-child,table.wk td:first-child{text-align:left}
+table.wk td{padding:6px 2px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+table.wk td:first-child{white-space:normal;color:var(--muted)}
+table.wk td.now,table.wk th.now{font-weight:700;color:var(--ink)}
+.subh{font-weight:700;margin:2px 0 2px}
 table.g{width:100%;border-collapse:collapse;font-size:14px}
 table.g td{padding:7px 2px;border-bottom:1px solid var(--line)}
 table.g td:last-child{text-align:right;font-weight:600}
@@ -483,6 +517,7 @@ const WEEKS = [
  {a:34,b:42,t:"8–10 mėn. miego regresas",x:"Ropojimas ir stojimasis gali laikinai sutrikdyti miegą – naujų įgūdžių ji nori mokytis net lovelėje."},
  {a:47,b:56,t:"Pirmieji žingsniai",x:"Kai kurie vaikai žengia pirmuosius žingsnius apie 12 mėn., kiti – tik 15–18 mėn. Abu variantai normalūs."},
 ];
+const WEEKLY = [{"t": "Sveika atvykusi!", "x": "Pirmosios dienos – pažintis. Naujagimis daug miega ir dažnai valgo, o pirmąją savaitę svoris gali sumažėti 5–10 %.", "s": "Miega 16–18 val. per parą trumpais tarpais. Diena ir naktis dar nesiskiria.", "f": "Maitinkite pagal poreikį, 8–12 kartų per parą. Kasdien daugėja šlapių sauskelnių.", "p": "Oda prie odos, tylus kalbinimas, švelnus prisilietimas.", "k": "Ilsėkitės, kai ji miega, ir drąsiai priimkite artimųjų pagalbą."}, {"t": "Antroji savaitė", "x": "Bambos likutis dažniausiai nukrenta per 1–3 savaites. Svoris pamažu grįžta iki gimimo svorio.", "s": "Dieną laikykite šviesiau ir triukšmingiau, naktį – tamsu ir tylu: taip ji pamažu mokosi skirti dieną nuo nakties.", "f": "Apie 7–10 dieną galimas pirmasis augimo šuolis – kelias dienas valgys dažniau.", "p": "Rodykite savo veidą 20–30 cm atstumu – būtent tiek ji geriausiai mato.", "k": "Iki 2 savaičių svoris turėtų atsistatyti – tai patikrins gydytojas ar slaugytoja."}, {"t": "Augimo šuolis", "x": "Apie 2–3 savaitę ji gali būti neramesnė ir dažniau norėti valgyti. Tai laikina.", "s": "Budrumo langai trumpi – apie 45 min., po to vėl ima norėti miegoti.", "f": "Dažnesni maitinimai kelias dienas iš eilės yra normalūs.", "p": "Trumpi gulėjimai ant pilvo ant jūsų krūtinės – pirmoji „pilvuko“ treniruotė.", "k": "Kūdikio verksmas – bendravimas. Nešiojimu jos neišlepinsite."}, {"t": "Vis daugiau budrumo", "x": "Ilgiau būna budri, stebi aplinką ir gali pradėti sekti akimis.", "s": "Miega apie 15–17 val. per parą.", "f": "Maitinimai vis dar maždaug kas 2–3 val.", "p": "Kontrastingos juodai baltos kortelės ar raštai.", "k": "Jei verkia ilgai ir niekaip nenurimsta – pasitarkite su gydytoju."}, {"t": "Pirmasis mėnuo", "x": "Gulėdama ant pilvo trumpam kilsteli galvą, reaguoja į garsus ir nurimsta išgirdusi jūsų balsą.", "s": "Diena ir naktis pamažu ima skirtis – naktį tarpai tarp maitinimų gali būti ilgesni.", "f": "Valgo vis efektyviau. Augimą geriausiai parodo svoris ir šlapios sauskelnės.", "p": "Dainuokite ir kalbėkite – jūsų balsas jai mieliausias.", "k": "Pasitarkite su gydytoju dėl vitamino D."}, {"t": "Pirmoji šypsena?", "x": "Apie 5–6 savaitę dažnai pasirodo pirmoji socialinė šypsena – atsakas į jūsų šypseną.", "s": "Budrumo langai – apie 45–60 min. Pervargusiam kūdikiui užmigti sunkiau.", "f": "Apie 6 savaitę galimas dar vienas augimo šuolis.", "p": "Šypsokitės ir laukite jos atsako – tai pirmieji „pokalbiai“.", "k": "Verksmas dažniausiai pasiekia piką apie 6 savaitę – vėliau ima mažėti."}, {"t": "Verksmo pikas", "x": "Verksmas dabar dažnai būna intensyviausias, ypač vakarais. Nuo maždaug 8 savaitės jo paprastai mažėja.", "s": "Vakarais gali būti sunkiau užmigti – padeda prieblanda, supimas, baltas triukšmas.", "f": "Augimo šuolis – kelias dienas daugiau maitinimų.", "p": "Ramus nešiojimas, švelnus supimas, tyli muzika.", "k": "Pavargus padėkite ją saugiai į lovelę ir kelias minutes atsikvėpkite. Tai normalu."}, {"t": "Guguoja", "x": "Daugiau šypsosi ir pradeda guguoti – „a-gu“ ir kitais garsais.", "s": "Naktį gali atsirasti 3–4 val. miego tarpas.", "f": "Valgo greičiau ir efektyviau nei pirmosiomis savaitėmis.", "p": "Kalbėkitės pakaitomis: palaukite jos garso ir atsakykite.", "k": "Pasitikrinkite 2 mėnesių vizito ir skiepų laiką."}, {"t": "Du mėnesiai", "x": "Seka judantį daiktą akimis, ramina save čiulpdama rankytę.", "s": "Miega 14–17 val. per parą, budrumo langas – 60–90 min.", "f": "Dažniausiai 7–10 maitinimų per parą.", "p": "Barškutis vienoje ir kitoje pusėje lavina klausą ir akis.", "k": "Po skiepų ji gali būti mieguistesnė ar šiek tiek karščiuoti – tai dažna reakcija."}, {"t": "Domisi veidais", "x": "Stabiliau laiko galvą, ilgai žiūri į veidus ir atpažįsta artimuosius.", "s": "Metas pradėti paprastą vakaro ritualą: maudynės – maitinimas – daina – lovelė.", "f": "Tarpai tarp maitinimų pamažu ilgėja.", "p": "Veidrodis – ji mėgsta žiūrėti į „kitą“ kūdikį.", "k": "Rūpinkitės ir savimi: trumpas pasivaikščiojimas lauke padeda abiem."}, {"t": "Atranda rankas", "x": "Atranda savo rankas – ilgai jas apžiūrinėja ir kiša į burną.", "s": "Dienos miegai dar nereguliarūs – tai normalu.", "f": "Dažniausiai 6–8 maitinimai per parą.", "p": "Pakabinkite žaislą, kurį galėtų pasiekti ir „pamušti“ rankomis.", "k": "Nelyginkite su kitais kūdikiais – raidos ribos labai plačios."}, {"t": "Trijų mėnesių šuolis", "x": "Apie 3 mėnesius dažnai būna dar vienas augimo šuolis.", "s": "Kelias dienas miegas gali būti neramesnis.", "f": "Kelias dienas gali norėti valgyti dažniau ar daugiau.", "p": "Gulėjimas ant pilvo kelis kartus per dieną – vis ilgiau.", "k": "Augimo šuoliai trunka kelias dienas – po jų dažnai pastebimi nauji įgūdžiai."}, {"t": "Trys mėnesiai", "x": "Guguoja, šypsosi, gulėdama ant pilvo atsiremia ant dilbių.", "s": "Naktį – ilgesnis miego tarpas, per dieną 3–5 pogulių.", "f": "Dažniausiai 6–8 maitinimai per parą.", "p": "Knygelės su ryškiais, kontrastingais paveikslėliais.", "k": "Pasidžiaukite – pirmasis ketvirtis jau įveiktas!"}, {"t": "Pirmasis juokas", "x": "Mėgsta „pokalbius“, gali pradėti garsiai juoktis.", "s": "Budrumo langas – apie 1¼–1½ val.", "f": "Maitinimo metu gali blaškytis – viskas aplink labai įdomu.", "p": "Švelnus kutenimas, juokingi garsai, „žirafos“ žaidimai.", "k": "Dažnai fotografuokite – pokyčiai dabar labai greiti."}, {"t": "Artėja miego pokyčiai", "x": "Miego ciklai bręsta ir tampa panašesni į suaugusiųjų – gali prasidėti vadinamasis 4 mėnesių regresas.", "s": "Gali dažniau prabusti naktį ir trumpinti pogulius. Tai laikina.", "f": "Naktiniai maitinimai gali vėl padažnėti – tai susiję su miego pokyčiais.", "p": "Daugiau laiko ant grindų, ant kilimėlio.", "k": "Pastovumas padeda labiausiai: tas pats ritualas, tamsus kambarys, panašus laikas."}, {"t": "Griebia žaislus", "x": "Griebia ir laiko žaislus, viską deda į burną – taip tyrinėja pasaulį.", "s": "Poguliai dažnai trumpi – 30–45 min. (vienas miego ciklas).", "f": "Pienas ar mišinys tebėra vienintelis maistas.", "p": "Lengvi, saugūs žaislai įvairių tekstūrų.", "k": "Pradėkite valyti žaislus dažniau – jie keliauja į burną."}, {"t": "Pirmieji bandymai verstis", "x": "Bando verstis, stumiasi kojomis, gulėdama ant pilvo „plaukioja“.", "s": "Budrumo langai – 1,5–2 val., per dieną dažniausiai 3–4 poguliai.", "f": "Domisi jūsų maistu, tačiau papildomas maitinimas dažniausiai pradedamas apie 6 mėnesius.", "p": "Žaislas šiek tiek toliau, nei ji pasiekia – motyvacija judėti.", "k": "Dažnai šiuo metu numatyti 4 mėnesių skiepai – pasitikrinkite su gydytoju."}, {"t": "Keturi mėnesiai", "x": "Garsiai juokiasi, gali apsiversti nuo pilvo ant nugaros.", "s": "4 mėn. regresas: dažnesni prabudimai, trumpesni poguliai. Guldykite mieguistą, bet dar neužmigusią.", "f": "Maitinkite ramioje vietoje – aplinka ją blaško.", "p": "Laikykite žaislą šone – tai skatina verstis.", "k": "Kai pradeda verstis, nebevyniokite jos miegui."}, {"t": "Atpažįsta savus", "x": "Aiškiai atpažįsta artimus žmones, gali drovėtis ar verkti pamačiusi svetimus.", "s": "Tamsus kambarys pogulių metu padeda juos pailginti.", "f": "Kiekis per parą dažnai stabilizuojasi – auga ne kiekis, o tarpas tarp maitinimų.", "p": "„Ku-kū“ su skarele – žaidimas, kuris ją ilgai džiugins.", "k": "Svetimiems leiskite artėti pamažu – ji pati parodys, kada pasiruošusi."}, {"t": "Čiauška", "x": "Pučia burbulus, čiauška balsėmis, „dainuoja“ pati sau.", "s": "Pastovus rytinis kėlimosi laikas padeda susidėlioti dienos ritmą.", "f": "Maitinimai retesni, bet didesni.", "p": "Kartokite jos garsus – tai mokosi „kalbėtis“.", "k": "Patikrinkite namų saugumą – vartytis ji ims netikėtai."}, {"t": "Vartosi", "x": "Daugelis kūdikių jau verčiasi abiem kryptimis, sėdi su atrama.", "s": "Jei verčiasi miegodama ant pilvo – nieko baisaus, bet guldykite visada ant nugaros.", "f": "Ar jau pasiruošusi košėms? Pirmiausia – sėdėjimas su atrama ir susidomėjimas maistu.", "p": "Laikas ant grindų – geriausia treniruotė.", "k": "Niekada nepalikite vienos ant vystymo stalo ar lovos."}, {"t": "Rankos darbas", "x": "Griebia savo kojas, perduoda žaislą iš vienos rankos į kitą.", "s": "Per dieną dažniausiai 3 poguliai.", "f": "Gali trumpiau valgyti – jau efektyviau išgeria.", "p": "Du žaislai abiem rankoms – mokosi perduoti.", "k": "Pradėkite planuoti papildomo maitinimo pradžią kartu su gydytoju."}, {"t": "Pasiruošimas košėms", "x": "Pasiruošimo ženklai: sėdi su atrama, gerai laiko galvą, domisi maistu, nebeišstumia šaukštelio liežuviu.", "s": "Budrumo langai – apie 2–2,5 val.", "f": "Papildomo maitinimo pradžią aptarkite su gydytoju – dažniausiai apie 6 mėn.", "p": "Leiskite jai sėdėti prie stalo, kai valgote – stebės ir mokysis.", "k": "Pasiruoškite: kėdutė, minkšti šaukšteliai, seilinukai."}, {"t": "Skiemenys", "x": "Čiauška skiemenimis („ba-ba“, „da-da“), juokiasi iš žaidimų.", "s": "Gali atsirasti trumpas laikotarpis, kai priešinasi užmigimui – mažiau dirgiklių prieš miegą padeda.", "f": "Pienas tebėra pagrindinis maistas.", "p": "Dainuokite dainas su judesiais – „Virė virė košę“.", "k": "Skaitykite kasdien, net jei tik kelias minutes."}, {"t": "Sėdi vis tvirčiau", "x": "Gali trumpam sėdėti be atramos, siekia toli esančių daiktų.", "s": "Per dieną 2–3 poguliai, nakties miegas ilgėja.", "f": "Jei gydytojas pritaria – metas pirmiesiems šaukšteliams.", "p": "Sėdėjimas tarp pagalvių su žaislais aplink.", "k": "Pirmieji dantukai dažniausiai dygsta 6–10 mėn. – padeda vėsus kramtukas."}, {"t": "Pusė metų!", "x": "Atpažįsta savo vardą, perduoda daiktus, domisi viskuo aplink.", "s": "Daugelis kūdikių miega 12–15 val. per parą su 2–3 poguliais.", "f": "Dažniausiai pradedamas papildomas maitinimas – po vieną naują produktą.", "p": "Žaislai, kurie skleidžia garsą, kai juos purto.", "k": "Pusmetis – puiki proga apsižvelgti, kiek jau įveikta."}, {"t": "Pirmosios košės", "x": "Ragauja naujus skonius – veido išraiškos būna nuostabios!", "s": "Naujas maistas gali šiek tiek pakeisti virškinimą ir miegą.", "f": "Pradėkite nuo kelių šaukštelių per dieną. Svarbi geležis: mėsa, ankštiniai, praturtintos košės.", "p": "Leiskite liesti maistą – tai irgi mokymasis.", "k": "Naują produktą siūlykite po vieną ir kelias dienas stebėkite reakciją."}, {"t": "Objektai neišnyksta", "x": "Pradeda suprasti, kad daiktai egzistuoja, net kai jų nemato – ieško paslėpto žaislo.", "s": "Gali atsirasti atsiskyrimo nerimas prieš miegą.", "f": "Košės 1–2 kartus per dieną, pienas – pagrindinis maistas.", "p": "Paslėpkite žaislą po skarele ir leiskite surasti.", "k": "Trumpas ir ramus atsisveikinimas padeda labiau nei išsėlinimas."}, {"t": "Juda pirmyn", "x": "Gali pradėti šliaužti, suktis aplink ar judėti atbulomis.", "s": "Nauji judėjimo įgūdžiai gali laikinai sutrikdyti miegą.", "f": "Pamažu įveskite minkštą maistą su smulkiais gumuliukais.", "p": "Kliūčių takas iš pagalvių.", "k": "Metas apsaugoti namus: kištukų dangteliai, kampų apsaugos."}, {"t": "Svetimų baimė", "x": "Gali bijoti nepažįstamų žmonių ir būti prisirišusi prie mamos ar tėčio.", "s": "Dažniausiai 2–3 poguliai, budrumo langai 2–3 val.", "f": "Pasiūlykite vandens iš puodelio kartu su maistu.", "p": "Nuotraukų albumas su šeimos veidais – pavadinkite kiekvieną.", "k": "Svetimų baimė – sveikos raidos ženklas, ne problema."}, {"t": "Septyni mėnesiai", "x": "Sėdi be atramos, perkelia daiktus, daužo juos vieną į kitą.", "s": "Daugelis jau gali miegoti ilgesnius tarpus naktį.", "f": "Iki metų neduokite medaus, o sveikų riešutų – dėl užspringimo pavojaus.", "p": "Puodai ir šaukštai – geriausi „būgnai“.", "k": "Laikykite smulkius daiktus aukštai – viskas keliauja į burną."}, {"t": "Pincetinis griebimas", "x": "Bando imti smulkius daiktus nykščiu ir smiliumi.", "s": "Gali prabusti naktį ir praktikuoti naujus įgūdžius lovelėje.", "f": "Gabaliukai, kuriuos galėtų imti pirštais (minkšti, saugaus dydžio).", "p": "Didelės saugios kaladėlės, puodeliai, kuriuos galima sudėti vieną į kitą.", "k": "Dažnai patikrinkite grindis – smulkūs daiktai dabar pavojingi."}, {"t": "Atsiskyrimo nerimas", "x": "Ji supranta, kad išeinate, todėl gali verkti net trumpam išėjus.", "s": "Prieš miegą padeda ramus ritualas ir mylimas žaislas (nuo 12 mėn. – lovelėje).", "f": "3 kartai košės per dieną – dažnas ritmas.", "p": "„Kur mama?“ – slėpynės už durų.", "k": "Visada atsisveikinkite – tai moko pasitikėti."}, {"t": "Ropoja", "x": "Daugelis kūdikių šliaužia ar ropoja, kai kurie iškart bando stotis.", "s": "Gali atsirasti 8–10 mėn. miego regresas.", "f": "Įvairus maistas: daržovės, vaisiai, kruopos, mėsa, žuvis.", "p": "Ridenkite kamuolį vienas kitam.", "k": "Pritvirtinkite aukštus baldus prie sienos."}, {"t": "Pirmieji gestai", "x": "Pradeda naudoti gestus – tiesia rankas, kai nori būti paimta, purto galvą.", "s": "Jei naktį prabunda, pirmiausia palaukite minutę – kartais ji užmiega pati.", "f": "Siūlykite įvairių spalvų daržovių – skonis formuojasi dabar.", "p": "Mokykite paprastų gestų: „daugiau“, „viskas“, „ate“.", "k": "Gestai padeda bendrauti dar prieš žodžius – mažiau nusivylimo abiem."}, {"t": "Smalsuolė", "x": "Tyrinėja viską: atidaro stalčius, ištraukia daiktus, bando, kaip veikia.", "s": "Aktyvi diena – geresnis miegas, bet paskutinė valanda prieš miegą turėtų būti rami.", "f": "Mėgsta valgyti pati – leiskite, net jei netvarkinga.", "p": "Dėžė su saugiais buities daiktais: šaukštai, dangteliai, servetėlės.", "k": "Užrakinkite spinteles su chemija ir vaistais."}, {"t": "Naujas dienos ritmas", "x": "Dienos ritmas tampa nuspėjamesnis – lengviau planuoti išvykas.", "s": "Daugelis kūdikių dabar miega 2 kartus per dieną: rytą ir po pietų.", "f": "Dažnas ritmas – 3 valgymai ir pieno maitinimai tarp jų.", "p": "Lauke – smėlis, lapai, žolė: leiskite liesti ir tyrinėti.", "k": "Pasidarykite laiko sau – net valanda per savaitę daug duoda."}, {"t": "Supranta „ne“", "x": "Reaguoja į žodį „ne“ ir į savo vardą, mėgdžioja garsus.", "s": "Budrumo langai – apie 2,5–3,5 val.", "f": "Leiskite bandyti valgyti pačiai – netvarka yra mokymosi dalis.", "p": "Rodykite ir įvardinkite daiktus aplink.", "k": "Vietoj „ne“ dažnai padeda nukreipti dėmesį į kitą veiklą."}, {"t": "Atsistoja", "x": "Atsistoja laikydamasi baldų.", "s": "Gali atsistoti lovelėje ir nemokėti atsisėsti – padėkite ir pamokykite.", "f": "Valgo kartu su šeima – mokosi stebėdama jus.", "p": "Stumdomi žaislai, žemas stalelis atsistojimui.", "k": "Nuleiskite lovelės dugną žemiausiai."}, {"t": "Devyni mėnesiai", "x": "Moja „ate“, ploja, ieško paslėptų daiktų.", "s": "Daugelis pereina prie 2 pogulių per dieną.", "f": "Pienas ar mišinys vis dar svarbus – apie 500–600 ml per parą.", "p": "„Laduškos“ ir plojimo dainelės.", "k": "Pasitikrinkite 9 mėnesių vizito laiką."}, {"t": "Mėgdžioja", "x": "Mėgdžioja jūsų veiksmus ir garsus.", "s": "Pastovus pogulių laikas palengvina dieną.", "f": "Maistas vis įvairesnės tekstūros.", "p": "Telefonas-žaislas – „pasikalbėkite“.", "k": "Kalbėkite viską, ką darote – žodynas auga greitai."}, {"t": "Juda palei baldus", "x": "Vaikšto įsikibusi į baldus.", "s": "Miega 12–15 val. per parą.", "f": "Mokykite gerti iš puodelio.", "p": "Laiptelių ir pakylų tyrinėjimas su priežiūra.", "k": "Apsaugos vartai prie laiptų – būtini."}, {"t": "Mama, tata?", "x": "Gali sakyti „ma-ma“, „ta-ta“ – kol kas dažnai be prasmės.", "s": "Gali sunkiau užmigti dėl įspūdžių – ramus vakaras padeda.", "f": "Valgo 3 kartus per dieną ir užkandžiauja.", "p": "Knygelės su gyvūnų garsais.", "k": "Džiaukitės kiekvienu garsu – atsakykite į juos."}, {"t": "Mėto daiktus", "x": "Mėgsta mėtyti daiktus ir stebėti, kur jie nukrenta.", "s": "2 poguliai, dažniausiai rytinis ir popietinis.", "f": "Maisto mėtymas – tyrinėjimas, ne išdaigos.", "p": "Daiktų dėliojimas į dėžę ir išėmimas.", "k": "Kantrybė – tai fizikos pamoka."}, {"t": "Dešimt mėnesių", "x": "Rodo pirštu, supranta vis daugiau žodžių.", "s": "Dažniausiai 11–14 val. per parą.", "f": "Daugiau maisto gabalėlių, mažiau trintų košių.", "p": "„Kur yra...?“ žaidimas su daiktais ir kūno dalimis.", "k": "Rodykite pirštu ir pavadinkite – ji mokosi žodžių reikšmių."}, {"t": "Supranta prašymus", "x": "Supranta paprastus prašymus: „paduok“, „ateik“.", "s": "Ritualas tampa jos saugumo ženklu.", "f": "Leiskite rinktis tarp dviejų maisto produktų.", "p": "Paprašykite paduoti žaislą ir padėkokite.", "k": "Leiskite rinktis: „šitą ar aną?“"}, {"t": "Stovi be atramos", "x": "Gali keletą sekundžių stovėti be atramos.", "s": "Kai kurie vaikai vis dar pabunda naktį – tai normalu.", "f": "Valgo vis daugiau to paties, ką ir šeima (be druskos ir cukraus).", "p": "Šokis kartu – laikant už rankų.", "k": "Namie geriausia basomis."}, {"t": "Vienuolika mėnesių", "x": "Vis daugiau mėgdžioja jus – kalbėdama telefonu, šluodama.", "s": "12–14 val. per parą, dažniausiai 2 poguliai.", "f": "Puodelis vietoj buteliuko – pamažu.", "p": "Žaislinis valymas, „gaminimas“.", "k": "Pasiruoškite pirmajam gimtadieniui – bet be streso."}, {"t": "Pirmieji žodžiai", "x": "Gali sakyti 1–3 prasmingus žodžius.", "s": "Gali pradėti priešintis vienam iš pogulių.", "f": "Valgo kartu su visais prie stalo.", "p": "Vartykite knygeles ir klauskite „kas čia?“", "k": "Kiekviena kalbos forma – žodžiai, gestai, rodymas – skaičiuojasi."}, {"t": "Žingsneliai?", "x": "Kai kurie vaikai žengia pirmuosius žingsnius apie 12 mėn., kiti – tik 15–18 mėn. Abu variantai normalūs.", "s": "Dauguma vis dar miega su 2 poguliais.", "f": "Apie metus galima pereiti prie paprasto karvės pieno – pasitarkite su gydytoju.", "p": "Vaikštynė už rankų, stumdomas vežimėlis.", "k": "Nelyginkite su kitais – kiekvienas vaikas savo tempu."}, {"t": "Beveik metai", "x": "Moja, ploja, rodo, supranta daugybę žodžių.", "s": "11–14 val. per parą.", "f": "Valgo įvairų šeimos maistą.", "p": "Apžvelkite nuotraukas – kiek ji paaugo!", "k": "Pasiruoškite 12 mėn. vizitui ir skiepams."}, {"t": "Metai artėja", "x": "Pirmasis gimtadienis jau visai čia pat!", "s": "Pastovus ritualas padeda per pokyčius.", "f": "3 valgymai ir 2 užkandžiai – dažnas ritmas.", "p": "Pasidarykite šeimos nuotrauką kiekvieną mėnesį.", "k": "Pasidžiaukite savimi – pirmieji metai įveikti kartu."}, {"t": "Pirmasis gimtadienis!", "x": "Sveikiname! Pirmieji metai – didžiulė kelionė jai ir jums.", "s": "Dažniausiai 11–14 val. per parą, 1–2 poguliai.", "f": "Valgo beveik viską, ką ir šeima.", "p": "Švęskite kartu su artimaisiais.", "k": "Švęskite – pirmieji metai įveikti!"}];
 const FACTS = [
  {a:0,b:8,x:"Pirmąją dieną naujagimio skrandis – maždaug vyšnios dydžio, o po savaitės – kaip abrikosas."},
  {a:0,b:10,x:"Naujagimis atpažįsta mamos kvapą ir balsą jau pirmosiomis dienomis."},
@@ -830,9 +865,9 @@ function renderHome(){
   h += `<div class="btns"><button class="btn" data-add="1">＋ Pridėti praėjusį įrašą</button></div>`;
 
   if(isToday){
-    const wk = WEEKS.filter(w=>a.weeks>=w.a && a.weeks<w.b)[0], m = MONTHS[Math.min(a.months, MONTHS.length-1)];
-    h += `<div class="card" data-goto="tips" style="cursor:pointer;margin-top:14px"><div class="muted small">Šią savaitę</div>
-      <div style="font-weight:700">${esc(wk ? wk.t : m.t)}</div><div class="muted small" style="margin-top:2px">${esc(wk ? wk.x : m.expect[0])}</div></div>`;
+    const wk = WEEKLY[Math.min(52, a.weeks)];
+    h += `<div class="card" data-goto="tips" style="cursor:pointer;margin-top:14px"><div class="muted small">${a.weeks} savaitė · daugiau skiltyje „Patarimai“ ›</div>
+      <div style="font-weight:700">${esc(wk.t)}</div><div class="muted small" style="margin-top:2px">${esc(wk.x)}</div></div>`;
   }
   h += `<p class="disc">Patarimai yra bendro pobūdžio ir nepakeičia gydytojo konsultacijos.</p>`;
   $("#pg-home").innerHTML = h;
@@ -951,8 +986,121 @@ function bars(days, series, o={}){
 }
 function statGrid(items){ return `<div class="sgrid">${items.filter(Boolean).map(([k,v,d])=>`<div class="sg"><div class="k">${k}</div><div class="v">${v}</div>${d?`<div class="d">${d}</div>`:""}</div>`).join("")}</div>`; }
 
+const durS = ms => { const m = Math.round(ms/MIN); return m < 60 ? `${m} min` : `${Math.floor(m/60)}:${pad(m%60)}`; };
+/* night ending on the morning of d0: bedtime, morning wake, wake-ups (unclipped sleep starts/ends) */
+function nightInfo(d0){
+  const [a0,b0] = nightWin(d0);
+  const sg = list().filter(e=>e.t==="sleep" && e.e).flatMap(segs).filter(([x,y])=>y>a0 && x<b0).sort((x,y)=>x[0]-y[0]);
+  if(!sg.length) return null;
+  const bed = sg[0][0], wake = Math.min(sg[sg.length-1][1], b0 + 3*HOUR);
+  return {bed, wake, wakes: Math.max(0, sg.length-1)};
+}
+/* one row per day: 24 h track with each sleep (and feed ticks) + chips with each sleep's length */
+function sleepMap(days, withFeeds){
+  const L = list(), H = [0,6,12,18,24];
+  let h = `<div class="smap"><div class="ticks"><span></span><div class="tk">${H.map(x=>`<span style="left:${x/24*100}%">${x}</span>`).join("")}</div></div>`;
+  for(const d of days.slice().reverse()){
+    const d1 = addDays(d,1);
+    const bits = L.filter(e=>e.t==="sleep").flatMap(e=>clipSegs(e,d,d1).map(([x,y])=>`<i class="${sleepKindAt((x+y)/2)}" style="left:${((x-d)/DAY*100).toFixed(2)}%;width:${Math.max(0.6,(y-x)/DAY*100).toFixed(2)}%"></i>`)).join("");
+    const feeds = withFeeds ? L.filter(e=>e.t==="feed" && e.s>=d && e.s<d1).map(f=>`<i class="feed" style="left:${((f.s-d)/DAY*100).toFixed(2)}%"></i>`).join("") : "";
+    const sl = L.filter(e=>e.t==="sleep" && e.s>=d && e.s<d1).sort((x,y)=>x.s-y.s);
+    const chips = sl.map(e=>`<span class="chip ${kindOf(e)}">${hm(e.s)} <b>${e.e?durS(activeMs(e)):"…"}</b></span>`).join("");
+    const tot = sleepSplit(d);
+    h += `<div class="row" data-openday="${d}"><div class="dl"><b>${new Date(d).toLocaleDateString("lt-LT",{month:"2-digit",day:"2-digit"})}</b>${WD[new Date(d).getDay()]}</div>
+      <div><div class="track">${[6,12,18].map(x=>`<span class="gl" style="left:${x/24*100}%"></span>`).join("")}${bits}${feeds}</div>
+      <div class="chips">${chips||`<span class="chip">pogulių nėra</span>`}<span class="tot">${tot.night+tot.nap?`viso ${durS(tot.night+tot.nap)}`:""}</span></div></div></div>`;
+  }
+  return h + `<div class="legend" style="margin-top:6px"><span class="lg"><i style="background:var(--sleep)"></i>naktis</span><span class="lg"><i style="background:color-mix(in srgb,var(--sleep) 50%,transparent)"></i>pogulis</span>${withFeeds?`<span class="lg"><i style="background:var(--feed)"></i>maitinimas</span>`:""}</div></div>`;
+}
+/* simple line chart for a daily value (null = no data); dashed line = average */
+function lineChart(days, vals, fmt, color="var(--sleep)"){
+  const pts = vals.map((v,i)=>v==null||isNaN(v)?null:[i,v]).filter(Boolean);
+  if(pts.length < 2) return `<div class="muted small" style="margin-top:6px">Per mažai duomenų</div>`;
+  const W = 320, Hh = 110, n = days.length, ys = pts.map(p=>p[1]);
+  let lo = Math.min(...ys), hi = Math.max(...ys); if(hi-lo < 1e-9){ hi += 1; lo -= 1; } const padv = (hi-lo)*0.15; lo -= padv; hi += padv;
+  const X = i => 30 + (n<=1 ? 0 : i*(W-40)/(n-1)), Y = v => 8 + (hi-v)/(hi-lo)*(Hh-26);
+  const avg = avgOf(ys), last = pts[pts.length-1];
+  const lab = d => new Date(d).toLocaleDateString("lt-LT",{month:"2-digit",day:"2-digit"});
+  return `<svg class="lc" viewBox="0 0 ${W} ${Hh}">
+    <line x1="30" x2="${W-10}" y1="${Y(avg).toFixed(1)}" y2="${Y(avg).toFixed(1)}" style="stroke:var(--muted);stroke-dasharray:3 4;opacity:.6"/>
+    ${Math.max(...ys)-Math.min(...ys) > (hi-lo)*0.25 ? `<text x="0" y="${(Y(avg)+3).toFixed(1)}">vid.</text>
+    <text x="0" y="${(Y(Math.max(...ys))+3).toFixed(1)}">${fmt(Math.max(...ys))}</text>
+    <text x="0" y="${(Y(Math.min(...ys))+3).toFixed(1)}">${fmt(Math.min(...ys))}</text>` : ""}
+    <polyline fill="none" points="${pts.map(([i,v])=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" style="stroke:${color};stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/>
+    ${pts.map(([i,v])=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${n>20?1.8:2.8}" style="fill:${color}"/>`).join("")}
+    <text class="lv" x="${Math.min(X(last[0]), W-6).toFixed(1)}" y="${(Y(last[1])-7).toFixed(1)}" text-anchor="end">${fmt(last[1])}</text>
+    <text x="30" y="${Hh-2}">${lab(days[0])}</text><text x="${W-10}" y="${Hh-2}" text-anchor="end">${lab(days[n-1])}</text>
+  </svg>`;
+}
+/* last 4 full weeks side by side (oldest → newest) */
+function weekTable(rows){
+  const t0 = dayStart(Date.now());
+  const W = [3,2,1,0].map(i=>{ const ds = [1,2,3,4,5,6,7].map(k=>addDays(t0,-(7*i+k))).reverse(); return {ds: ds.filter(hasData), a: ds[0], b: ds[6]}; });
+  const lab = w => `${new Date(w.a).toLocaleDateString("lt-LT",{month:"2-digit",day:"2-digit"})}–<br>${new Date(w.b).toLocaleDateString("lt-LT",{month:"2-digit",day:"2-digit"})}`;
+  return `<table class="wk"><tr><th></th>${W.map((w,i)=>`<th class="${i===3?"now":""}">${i===3?"Pask. 7 d.":lab(w)}</th>`).join("")}</tr>
+    ${rows.map(([k,fn])=>`<tr><td>${k}</td>${W.map((w,i)=>{ let v = "—"; if(w.ds.length){ try{ v = fn(w.ds) ?? "—"; }catch(e){} } return `<td class="${i===3?"now":""}">${v}</td>`; }).join("")}</tr>`).join("")}</table>`;
+}
+const avgN = (ds, f) => { const v = ds.map(f).filter(x=>x!=null && !isNaN(x)); return v.length ? avgOf(v) : null; };
+const naps0 = d => list().filter(e=>e.t==="sleep" && e.e && isNap(e) && e.s>=d && e.s<addDays(d,1));
+const bottles0 = d => list().filter(e=>e.t==="feed" && e.d?.m==="bottle" && e.s>=d && e.s<addDays(d,1));
+const SLEEP_ROWS = [
+  ["Miegas per parą", ds => { const v = avgN(ds, d=>{ const x = sleepSplit(d); return (x.night+x.nap)/HOUR; }); return v==null?null:`${f1(v)} val.`; }],
+  ["Nakties miegas", ds => { const v = avgN(ds, d=>nightTotal(d)||null); return v==null?null:durS(v); }],
+  ["Ilgiausiai be pertraukos", ds => { const v = avgN(ds, d=>nightLongest(d)||null); return v==null?null:durS(v); }],
+  ["Poguliai per dieną", ds => f1(avgN(ds, d=>naps0(d).length))],
+  ["Vid. pogulis", ds => { const n = ds.flatMap(naps0); return n.length ? durS(avgOf(n.map(activeMs))) : null; }],
+  ["Dienos miegas", ds => { const v = avgN(ds, d=>sleepSplit(d).nap/HOUR); return v==null?null:`${f1(v)} val.`; }],
+  ["Užmiega vakare", ds => { const v = avgN(ds, d=>{ const x = nightInfo(addDays(d,1)); return x ? tod(x.bed) : null; }); return v==null?null:fmtTod(v); }],
+  ["Atsibunda ryte", ds => { const v = avgN(ds, d=>{ const x = nightInfo(d); return x ? tod(x.wake) : null; }); return v==null?null:fmtTod(v); }],
+  ["Prabudimai naktį", ds => { const v = avgN(ds, d=>nightInfo(d)?.wakes); return v==null?null:f1(v); }]];
+const FOOD_ROWS = [
+  ["Buteliuko ml per parą", ds => Math.round(avgN(ds, d=>dayStats(d).bottleMl))],
+  ["Buteliukų per parą", ds => f1(avgN(ds, d=>bottles0(d).length))],
+  ["Vid. buteliukas", ds => { const b = ds.flatMap(bottles0).filter(f=>+f.d.ml); return b.length ? `${Math.round(avgOf(b.map(f=>+f.d.ml)))} ml` : null; }],
+  ["Didžiausias", ds => { const b = ds.flatMap(bottles0).map(f=>+f.d.ml||0); return b.length ? `${Math.max(...b)} ml` : null; }],
+  ["Mišinio dalis", ds => { const b = ds.flatMap(bottles0), t = b.reduce((x,f)=>x+(+f.d.ml||0),0); return t ? `${Math.round(b.reduce((x,f)=>x+bottleSplit(f).fm,0)/t*100)} %` : null; }],
+  ["Tarpas tarp maitinimų", ds => { const F = list().filter(e=>e.t==="feed" && e.s>=ds[0] && e.s<addDays(ds[ds.length-1],1)).sort((x,y)=>x.s-y.s); const g = []; for(let i=1;i<F.length;i++){ const x = F[i].s-F[i-1].s; if(x<10*HOUR) g.push(x); } return g.length ? durS(avgOf(g)) : null; }],
+  ["Košė (kartų per d.)", ds => { const v = avgN(ds, d=>list().filter(e=>e.t==="feed" && e.d?.m==="solid" && e.s>=d && e.s<addDays(d,1)).length); return v ? f1(v) : null; }]];
+function intakeGuide(){ // rough guide for milk-fed babies under ~6 months: ~150 ml per kg per day, up to ~1 l
+  const w = list().filter(e=>e.t==="weight" && +e.d?.g).sort((a,b)=>b.s-a.s)[0]; if(!w) return null;
+  const kg = w.d.g/1000, a = age();
+  if(a.weeks >= 26) return {kg, txt:`Nuo ~6 mėn. pieno poreikis pamažu mažėja, kai daugėja košių – dažniausiai apie 500–800 ml per parą.`};
+  const v = Math.min(1000, Math.round(kg*150/10)*10);
+  return {kg, ml:v, txt:`Pagal svorį (${fmtKg(w.d.g)}, ${dm(w.s)}) orientacinis kiekis – apie <b>${Math.round(kg*120/10)*10}–${Math.min(1000, Math.round(kg*180/10)*10)} ml</b> per parą (~150 ml/kg), bet dažniausiai ne daugiau ~1 l.`};
+}
+
+function feedMap(days){
+  const L = list(), H = [0,6,12,18,24];
+  let h = `<div class="smap"><div class="ticks"><span></span><div class="tk">${H.map(x=>`<span style="left:${x/24*100}%">${x}</span>`).join("")}</div></div>`;
+  for(const d of days.slice().reverse()){
+    const d1 = addDays(d,1), F = L.filter(e=>e.t==="feed" && e.s>=d && e.s<d1).sort((x,y)=>x.s-y.s);
+    const ml = F.reduce((t,f)=>t+(f.d?.m==="bottle"?(+f.d.ml||0):0),0);
+    const chips = F.map(f=>`<span class="chip feed">${hm(f.s)} <b>${f.d?.m==="bottle"?`${f.d.ml||"?"} ml`:f.d?.m==="solid"?"košė":"krūtis"}</b></span>`).join("");
+    h += `<div class="row" data-openday="${d}"><div class="dl"><b>${new Date(d).toLocaleDateString("lt-LT",{month:"2-digit",day:"2-digit"})}</b>${WD[new Date(d).getDay()]}</div>
+      <div><div class="track">${[6,12,18].map(x=>`<span class="gl" style="left:${x/24*100}%"></span>`).join("")}${F.map(f=>`<i class="feed" style="left:${((f.s-d)/DAY*100).toFixed(2)}%;width:4px"></i>`).join("")}</div>
+      <div class="chips">${chips||`<span class="chip">įrašų nėra</span>`}<span class="tot">${ml?`viso ${ml} ml`:""}</span></div></div></div>`;
+  }
+  return h + `</div>`;
+}
+function feedExtras(days, mapDays, real){
+  const t0 = dayStart(Date.now()), g = intakeGuide();
+  const perBottle = days.map(d=>{ const b = bottles0(d).filter(f=>+f.d.ml); return real(d) && b.length ? avgOf(b.map(f=>+f.d.ml)) : null; });
+  const perDay = days.map(d=>real(d) ? dayStats(d).bottleMl || null : null);
+  const gapV = days.map(d=>{ if(!real(d)) return null; const F = list().filter(e=>e.t==="feed" && e.s>=d && e.s<addDays(d,1)).sort((x,y)=>x.s-y.s); const gg = []; for(let i=1;i<F.length;i++) gg.push(F[i].s-F[i-1].s); return gg.length ? avgOf(gg)/HOUR : null; });
+  const last7 = perDay.slice(-8,-1).filter(Boolean), avg7 = last7.length ? avgOf(last7) : 0;
+  let h = "";
+  if(g) h += `<div class="card" style="margin-top:10px">🍼 ${g.txt}${g.ml && avg7 ? ` Pastarąsias 7 d. vidutiniškai išgėrė <b>${Math.round(avg7)} ml</b>${avg7 < g.kg*120 ? " – mažiau nei įprasta; jei ji gerai priauga svorio ir šlapina sauskelnes, dažniausiai tai normalu" : avg7 > Math.min(1000,g.kg*180) ? " – daugiau nei įprasta" : " – tai atitinka orientacinį kiekį"}.`:""}<div class="muted small" style="margin-top:4px">Orientacinis kiekis buteliuku maitinamiems kūdikiams (NHS / AAP). Svarbiausia – svorio priaugimas ir savijauta.</div></div>`;
+  h += `<h2>Kiekvienas maitinimas <small>bakstelėkite dieną</small></h2><div class="card">${feedMap(mapDays)}</div>
+    <h2>Tendencijos</h2>
+    <div class="card"><div class="subh">Išgerta per parą</div>${lineChart(days, perDay, v=>Math.round(v)+" ml", "var(--feed)")}</div>
+    <div class="card" style="margin-top:10px"><div class="subh">Vidutinis buteliukas</div><div class="muted small">kiek vidutiniškai išgeria per vieną kartą</div>${lineChart(days, perBottle, v=>Math.round(v)+" ml", "var(--feed)")}</div>
+    <div class="card" style="margin-top:10px"><div class="subh">Tarpas tarp maitinimų</div><div class="muted small">dienos vidurkis</div>${lineChart(days, gapV, v=>durS(v*HOUR), "var(--feed)")}</div>
+    <h2>Savaitė po savaitės</h2><div class="card">${weekTable(FOOD_ROWS)}</div>`;
+  return h;
+}
+
 /* ---------- stats overview ---------- */
-let detail = null, dRange = 7, dSel = null;
+let detail = null, dRange = 7, dSel = null, tipWeek = null;
 function renderStats(){
   if(detail) return renderDetail();
   const t0 = dayStart(Date.now()), days = rangeDays(7), S = days.map(dayStats), a = age(), N = norms(a.weeks);
@@ -961,6 +1109,7 @@ function renderStats(){
   let h = `<h2>Paskutinės 7 dienos <small>bakstelėkite kortelę – detaliau</small></h2>`;
   h += card("sleep","Miegas per parą",`Vidurkis ${f1(avgOf(FS.map(s=>s.sleepMs/HOUR)))} val. · rekomenduojama ${N.sleep[0]}–${N.sleep[1]} val.`,
     bars(days,[{vals:days.map(d=>sleepSplit(d).night/HOUR),color:"var(--sleep)",label:"naktį"},{vals:days.map(d=>sleepSplit(d).nap/HOUR),color:"color-mix(in srgb,var(--sleep) 45%,transparent)",label:"dieną"}],{fmt:f1,band:N.sleep}));
+  h += card("sleep","Kiekvienas miegas","Kiekvienos dienos miegai ir jų trukmė", sleepMap(days));
   const night = days.map(d=>nightTotal(d)/HOUR), longest = days.map(d=>nightLongest(d)/HOUR);
   h += card("night","Nakties miegas",`Vidurkis ${f1(avgOf(night.filter(Boolean)))} val. · ilgiausias be pertraukos vid. ${f1(avgOf(longest.filter(Boolean)))} val.`,
     bars(days,[{vals:longest,color:"color-mix(in srgb,var(--sleep) 70%,var(--accent))",label:"ilgiausias be pertraukos"},{vals:night.map((v,i)=>Math.max(0,v-longest[i])),color:"color-mix(in srgb,var(--sleep) 35%,transparent)",label:"likęs nakties miegas"}],{fmt:f1}));
@@ -984,7 +1133,8 @@ function renderDetail(){
   const from = days[0], to = addDays(t0,1);
   let h = `<div class="dhead"><button class="iconbtn" data-back="1">‹</button><h2 style="margin:0">${DTITLE[detail]}</h2></div>
     <div class="seg" style="margin-top:10px">${[[7,"7 d."],[14,"14 d."],[30,"30 d."],[0,"Viskas"]].map(([v,l])=>`<button data-range="${v}" class="${dRange===v?"on":""}">${l}</button>`).join("")}</div>`;
-  let chartHtml = "", stats = [], extra = "", selInfo = d => "";
+  let chartHtml = "", stats = [], extra = "", selInfo = d => "", after = "";
+  const mapDays = days.slice(-31), real = d => d < t0 && hasData(d);
 
   if(detail==="sleep"){
     const sp = days.map(sleepSplit), tot = sp.map(x=>(x.night+x.nap)/HOUR);
@@ -1006,6 +1156,15 @@ function renderDetail(){
       ["Daugiausia per parą", fT.length?`${f1(Math.max(...fT))} val.`:"—", fT.length?dm(full[fT.indexOf(Math.max(...fT))]):""]];
     extra = trendTxt(fT);
     selInfo = d => { const x = sleepSplit(d); return `${dur(x.night+x.nap)} · naktį ${dur(x.night)}, dieną ${dur(x.nap)}`; };
+    const napLen = days.map(d=>{ const n = naps0(d); return real(d) && n.length ? avgOf(n.map(activeMs))/MIN : null; });
+    const napCnt = days.map(d=>real(d) ? naps0(d).length : null);
+    const daySl = days.map(d=>real(d) ? sleepSplit(d).nap/HOUR : null);
+    after = `<h2>Kiekvienas miegas <small>bakstelėkite dieną</small></h2><div class="card">${sleepMap(mapDays)}</div>
+      <h2>Tendencijos</h2>
+      <div class="card"><div class="subh">Vidutinė pogulio trukmė</div><div class="muted small">kiekvienos dienos vidurkis</div>${lineChart(days, napLen, v=>durS(v*MIN))}</div>
+      <div class="card" style="margin-top:10px"><div class="subh">Pogulių skaičius per dieną</div><div class="muted small">jos amžiui įprasta ${N.naps[0]}–${N.naps[1]}</div>${lineChart(days, napCnt, v=>String(Math.round(v*10)/10).replace(".",","))}</div>
+      <div class="card" style="margin-top:10px"><div class="subh">Dienos miegas (9:00–21:00)</div>${lineChart(days, daySl, v=>f1(v)+" h")}</div>
+      <h2>Savaitė po savaitės</h2><div class="card">${weekTable(SLEEP_ROWS)}</div>`;
   }
   if(detail==="night"){
     const nt = days.map(d=>nightTotal(d)/HOUR), lg = days.map(d=>nightLongest(d)/HOUR);
@@ -1024,6 +1183,15 @@ function renderDetail(){
       ["Atsibunda", nights.length?fmtTod(avgOf(nights.map(n=>n.wake))):"—", "vidutinis laikas"]];
     extra = trendTxt(full.map(d=>nightTotal(d)/HOUR));
     selInfo = d => `naktis prieš ${dm(d)}: ${dur(nightTotal(d))}, ilgiausiai be pertraukos ${dur(nightLongest(d))}`;
+    const bedV = days.map(d=>{ const x = d < t0 ? nightInfo(addDays(d,1)) : null; return x ? tod(x.bed) : null; });
+    const wakeV = days.map(d=>{ const x = nightInfo(d); return x && d <= t0 ? tod(x.wake) : null; });
+    const lgV = days.map(d=>nightLongest(d) ? nightLongest(d)/HOUR : null);
+    after = `<h2>Tendencijos</h2>
+      <div class="card"><div class="subh">Kada užmiega vakare</div><div class="muted small">nakties miego pradžia (pagal dieną, kurios vakarą užmigo)</div>${lineChart(days, bedV, fmtTod)}</div>
+      <div class="card" style="margin-top:10px"><div class="subh">Kada atsibunda ryte</div>${lineChart(days, wakeV, fmtTod)}</div>
+      <div class="card" style="margin-top:10px"><div class="subh">Ilgiausias miegas be pertraukos</div>${lineChart(days, lgV, v=>durS(v*HOUR))}</div>
+      <h2>Kiekvienas miegas</h2><div class="card">${sleepMap(mapDays)}</div>
+      <h2>Savaitė po savaitės</h2><div class="card">${weekTable(SLEEP_ROWS)}</div>`;
   }
   if(detail==="feeds"){
     const S = days.map(dayStats), F = L.filter(e=>e.t==="feed" && e.s>=from && e.s<to).sort((x,y)=>x.s-y.s);
@@ -1040,6 +1208,7 @@ function renderDetail(){
       ["Buteliuku", `${F.filter(f=>f.d?.m==="bottle").length} k.`, "per laikotarpį"]];
     extra = trendTxt(fC);
     selInfo = d => { const s = dayStats(d); return `${s.feeds.length} maitin. · ${s.bottleMl} ml${s.breastMs?` · krūtis ${dur(s.breastMs)}`:""}`; };
+    after = feedExtras(days, mapDays, real);
   }
   if(detail==="bottle"){
     const S = days.map(dayStats), B = L.filter(e=>e.t==="feed" && e.d?.m==="bottle" && e.s>=from && e.s<to);
@@ -1054,6 +1223,7 @@ function renderDetail(){
       ["Iš viso", `${(sumAll/1000).toFixed(1).replace(".",",")} l`, "per laikotarpį"]];
     extra = trendTxt(tot);
     selInfo = d => { const s = dayStats(d); return `${s.bottleMl} ml · mamos pienas ${s.bottleMl-s.formulaMl}, mišinys ${s.formulaMl}`; };
+    after = feedExtras(days, mapDays, real);
   }
   if(detail==="pump"){
     const S = days.map(dayStats), P = L.filter(e=>e.t==="pump" && e.s>=from && e.s<to), fP = full.map(d=>dayStats(d).pumpMl);
@@ -1086,6 +1256,7 @@ function renderDetail(){
   if(extra) h += `<div class="card small" style="margin-top:10px">📈 ${detail==="diaper"||detail==="feeds"?"Kiekis":"Vidurkis"} paskutinę savaitę: <b>${extra}</b></div>`;
   h += `<h2>Vidurkiai ir rekordai</h2>${statGrid(stats)}`;
   if(typeof slotHtml!=="undefined" && detail==="pump") h += slotHtml;
+  if(after) h += after;
   h += `<p class="disc">Vidurkiai skaičiuojami iš pasirinkto laikotarpio dienų, kuriose yra įrašų (be šiandienos).</p>`;
   $("#pg-stats").innerHTML = h;
 }
@@ -1105,9 +1276,23 @@ function renderTips(){
     <div class="w">${a.weeks} sav. ${a.wdays} d.</div>
     <div>${a.months} mėn. ${a.mdays} d. · ${m.t.toLowerCase()} · ${a.days} ${pl(a.days,["diena","dienos","dienų"])}</div>
   </div>`;
-  h += `<h2>Ko tikėtis šią savaitę</h2>`;
-  h += wks.map(w=>`<div class="card"><div style="font-weight:700">${esc(w.t)}</div><div style="margin-top:4px">${esc(w.x)}</div></div>`).join("");
-  h += `<div class="card"><ul class="nice">${m.expect.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  // week by week (like a weekly guide); arrows browse other weeks
+  const wk = Math.max(0, Math.min(52, tipWeek ?? a.weeks)), W = WEEKLY[wk], Nw = norms(wk), cur = wk === a.weeks;
+  const wkMonth = Math.floor(wk*7/30.44);
+  h += `<div class="card weekc" style="margin-top:12px">
+    <div class="wknav"><button class="iconbtn" data-wk="${wk-1}" ${wk<=0?"disabled style='opacity:.3'":""}>‹</button>
+      <div class="t"><div class="muted small">${cur?"Ši savaitė":wk<a.weeks?"Praėjusi savaitė":"Būsima savaitė"} · ${wkMonth} mėn.</div><div class="wkno">${wk} savaitė</div></div>
+      <button class="iconbtn" data-wk="${wk+1}" ${wk>=52?"disabled style='opacity:.3'":""}>›</button></div>
+    <div class="wkt">${esc(W.t)}</div>
+    <div class="wks"><div class="wi">🌱</div><div><b>Ko tikėtis</b><p>${esc(W.x)}</p></div></div>
+    <div class="wks"><div class="wi">😴</div><div><b>Miegas</b><p>${esc(W.s)}</p><p class="muted small">Įprasta: ${Nw.sleep[0]}–${Nw.sleep[1]} val. per parą · budrumo langas ${Nw.wake[0]}–${Nw.wake[1]} min. · ${Nw.naps[0]}–${Nw.naps[1]} poguliai</p></div></div>
+    <div class="wks"><div class="wi">🍼</div><div><b>Maitinimas</b><p>${esc(W.f)}</p><p class="muted small">Įprasta: ${Nw.feeds[0]}–${Nw.feeds[1]} maitinimai per parą</p></div></div>
+    <div class="wks"><div class="wi">🧸</div><div><b>Žaidimas ir raida</b><p>${esc(W.p)}</p></div></div>
+    <div class="wks"><div class="wi">💛</div><div><b>Tėvams</b><p>${esc(W.k)}</p></div></div>
+    ${WEEKS.filter(w=>wk>=w.a && wk<w.b).map(w=>`<div class="wks note"><div class="wi">📌</div><div><b>${esc(w.t)}</b><p>${esc(w.x)}</p></div></div>`).join("")}
+    ${cur?"":`<button class="link" data-wk="${a.weeks}" style="margin-top:6px">← Grįžti į šią savaitę (${a.weeks} sav.)</button>`}
+  </div>`;
+  h += `<h2>Šį mėnesį</h2><div class="card"><ul class="nice">${m.expect.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
   if(fact) h += `<h2>Įdomus faktas</h2><div class="card"><div class="fact">💡 ${esc(fact.x)}</div><div class="muted small" style="margin-top:6px">Kiekvieną dieną – naujas faktas</div></div>`;
   h += `<h2>Raidos žingsneliai <small>${esc(m.t.toLowerCase())}</small></h2><div class="card"><ul class="nice check">${m.miles.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     <div class="muted small" style="margin-top:6px">Kiekvienas vaikas vystosi savo tempu – keliomis savaitėmis anksčiau ar vėliau yra normalu.</div></div>`;
@@ -1412,7 +1597,9 @@ function editSheet(e, isNew){
   if(e.t==="diaper") f += `<label class="chk"><input type="checkbox" id="xW" ${d.w?"checked":""}> 💧 Šlapios</label><label class="chk"><input type="checkbox" id="xP" ${d.p?"checked":""}> 💩 Purvinos</label>`;
 
   const point = ["diaper","bath","weight","vaccine"].includes(e.t) || (e.t==="pump" && e.e!=null) || (e.t==="feed" && d.m!=="breast");
-  f += point ? `<label class="f">Laikas</label><input class="in" id="xS" type="datetime-local" value="${toInput(e.s)}">
+  const quick = point && isNew && dayStart(e.s) === dayStart(Date.now());   // new entry for today: time only, like the sleep sheet
+  f += quick ? tpHtml("Laikas")
+    : point ? `<label class="f">Laikas</label><input class="in" id="xS" type="datetime-local" value="${toInput(e.s)}">
       ${isNew?`<div class="seg" id="xAgo" style="margin-top:8px"><button data-v="0" class="on">Dabar</button><button data-v="5">−5</button><button data-v="10">−10</button><button data-v="15">−15</button><button data-v="30">−30</button><button data-v="60">−60</button></div>`:""}`
     : `<label class="f">Pradžia</label><input class="in" id="xS" type="datetime-local" value="${toInput(e.s)}">
        <label class="f">Pabaiga</label><input class="in" id="xE" type="datetime-local" value="${run?"":toInput(e.e)}" ${run?"disabled":""}>
@@ -1420,7 +1607,8 @@ function editSheet(e, isNew){
   f += `<label class="f">Pastaba</label><input class="in" id="xN" placeholder="nebūtina" value="${esc(e.n)}">`;
   openSheet(`<h3>${title}</h3>${f}<div class="btns">${isNew?"":`<button class="btn del" id="xDel">Ištrinti</button>`}<button class="btn" id="xCancel">Atšaukti</button><button class="btn pri" id="xSave">Išsaugoti</button></div>`);
   const sheet = $("#sheet");
-  sheet.onclick = ev => { const b = ev.target.closest(".seg button"); if(!b) return; b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b));
+  if(quick) tpWire();
+  sheet.onclick = ev => { const b = ev.target.closest(".seg button"); if(!b || b.parentNode.id==="tpAgo") return; b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b));
     if(b.parentNode.id==="xAgo") $("#xS").value = toInput(Date.now() - (+b.dataset.v)*MIN);
     if(b.parentNode.id==="xPMode"){ const m = b.dataset.v==="both"; $("#xPSep").classList.toggle("hide", m); $("#xPBoth").classList.toggle("hide", !m); }
     if(b.parentNode.id==="xMilk"){ const m = b.dataset.v==="mix"; $("#xOne").classList.toggle("hide", m); $("#xTwo").classList.toggle("hide", !m); } };
@@ -1428,7 +1616,7 @@ function editSheet(e, isNew){
   $("#xCancel").onclick = closeSheet;
   if($("#xDel")) $("#xDel").onclick = () => { closeSheet(); remove(entries[e.id] || e); };
   $("#xSave").onclick = () => {
-    const s = fromInput($("#xS").value); if(!s){ $("#xS").focus(); return; }
+    const s = quick ? tpRead() : fromInput($("#xS").value); if(!s){ $("#xS").focus(); return; }
     e.s = s;
     if(point) e.e = s; else if(!run){ const en = fromInput($("#xE").value); e.e = en && en > s ? en : s; }
     if(e.t==="feed" && d.m==="breast"){ d.first = segv("xFirst") || d.first; if(!run){ d.l = (+$("#xL").value||0)*MIN; d.r = (+$("#xR").value||0)*MIN; d.b = (+$("#xB").value||0)*MIN;
@@ -1655,6 +1843,7 @@ document.addEventListener("click", ev => {
   const dx = ev.target.closest("[data-dayx]"); if(dx){ dayX = true; dayXSec = ev.target.closest("[data-sec]")?.dataset.sec || null; render(); if(!dayXSec) scrollTo(0,0); return; }
   if(ev.target.closest("[data-dayxback]")){ dayX = false; render(); scrollTo(0,0); return; }
   const dt = ev.target.closest("[data-detail]"); if(dt){ detail = dt.dataset.detail; dSel = null; render(); scrollTo(0,0); return; }
+  const wkb = ev.target.closest("[data-wk]"); if(wkb){ tipWeek = +wkb.dataset.wk; render(); return; }
   if(ev.target.closest("[data-back]")){ detail = null; render(); scrollTo(0,0); return; }
   const rg = ev.target.closest("[data-range]"); if(rg){ dRange = +rg.dataset.range; render(); return; }
   const od = ev.target.closest("[data-openday]"); if(od){ const d = +od.dataset.openday; go("home"); histDay = d; render(); scrollTo(0,0); return; }
@@ -1696,7 +1885,7 @@ async function installApp(){
 }
 $("#instBtn").onclick = installApp;
 updateInstallBtn();
-function go(p){ if(p==="stats") detail = null; if(p==="home") dayX = false; page = p; document.querySelectorAll("main").forEach(m=>m.classList.toggle("hide", m.id!=="pg-"+p));
+function go(p){ if(p==="stats") detail = null; if(p==="tips") tipWeek = null; if(p==="home") dayX = false; page = p; document.querySelectorAll("main").forEach(m=>m.classList.toggle("hide", m.id!=="pg-"+p));
   document.querySelectorAll("nav [data-pg]").forEach(b=>b.classList.toggle("on", b.dataset.pg===p));
   if(p==="home") histDay = dayStart(Date.now()); render(); scrollTo(0,0); }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
@@ -1750,7 +1939,7 @@ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("messa
 });
 /* Automatic updates: compare this page's version with the published one when the app is opened or
    brought back to the screen (iPhone keeps home-screen apps suspended, so a plain reopen isn't enough). */
-const APP_V = "liepa-v43";
+const APP_V = "liepa-v44";
 let lastUpdCheck = 0;
 function applyUpdate(){
   if($("#scrim").classList.contains("show")){ toast("Yra nauja programėlės versija", "Atnaujinti", () => location.reload()); return; }
