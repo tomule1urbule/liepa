@@ -1393,6 +1393,15 @@ function split21(){
       }
       if(!any) break;
     }
+    // Same sleep started on both phones (before they synced): keep one. Both phones decide the same way.
+    //  - two running sleeps starting within 30 min → keep the earlier start (tie: smaller id)
+    //  - a running sleep that started within 30 min of a sleep already ended on the other phone → that one already covers it
+    const SL = list().filter(e=>e.t==="sleep"), gone = new Set();
+    for(const a of SL) for(const b of SL){
+      if(a===b || gone.has(a.id) || gone.has(b.id) || a.e!=null || Math.abs(a.s-b.s) > 30*MIN) continue;
+      const drop = b.e==null ? ((a.s>b.s || (a.s===b.s && a.id>b.id)) ? a : null) : (a.s < b.e ? a : null);
+      if(drop){ gone.add(drop.id); const x = JSON.parse(JSON.stringify(drop)); x.x = 1; touch(x); }
+    }
     // NOTE: never rewrite entries automatically just to refresh the type (d.k) – an automatic write with a
     // fresh timestamp could overwrite a stop made on the other phone. Type is computed with kindOf() on display;
     // d.k is only stored when a sleep is stopped or edited.
@@ -1970,7 +1979,7 @@ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("messa
 });
 /* Automatic updates: compare this page's version with the published one when the app is opened or
    brought back to the screen (iPhone keeps home-screen apps suspended, so a plain reopen isn't enough). */
-const APP_V = "liepa-v45";
+const APP_V = "liepa-v46";
 let lastUpdCheck = 0;
 function applyUpdate(){
   if($("#scrim").classList.contains("show")){ toast("Yra nauja programėlės versija", "Atnaujinti", () => location.reload()); return; }
