@@ -880,10 +880,10 @@ function renderHome(){
       ${gridBtn("bottle","🍼","Buteliukas", sinceTxt(lBottle,now), false, 0, lBottle ? `<b>${lBottle.d.ml||"?"} ml</b> · ${hm(lBottle.s)}<br>${milkTxt(lBottle)}` : "")}
       ${gridBtn("sleep","😴", sleepNow?"Miega":sleepRun?"Miegas ⏸":"Miegas", sleepRun ? `prabudo ${hm(sleepRun.d.p)}` : lSleep ? `budri ${dur(now-lSleep.e)}` : "dar nėra", sleepNow, sleepRun?.s,
           sleepRun ? `nuo ${hm(sleepRun.s)}` : lSleep ? `<b>${dur(activeMs(lSleep))}</b><br>${hm(lSleep.s)}–${hm(lSleep.e)}` : "")}
+      ${firstTile()}
       ${gridBtn("diaper","🧷","Sauskelnės", sinceTxt(lDiaper,now), false, 0, lDiaper ? `<b>${describe(lDiaper).d}</b> · ${hm(lDiaper.s)}` : "")}
       ${gridBtn("bath","🛁","Maudynės", lBath ? daysAgo(lBath.s) : "dar nėra", false, 0, lBath ? new Date(lBath.s).toLocaleDateString("lt-LT",{month:"long",day:"numeric"}) : "")}
       ${a.weeks>=17 || lSolid ? gridBtn("solid","🥣","Košė", sinceTxt(lSolid,now), false, 0, lSolid ? esc(lSolid.d.food||"") : "") : ""}
-      ${firstTile()}
     </div>`;
   }
 
@@ -2345,7 +2345,7 @@ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("messa
 });
 /* Automatic updates: compare this page's version with the published one when the app is opened or
    brought back to the screen (iPhone keeps home-screen apps suspended, so a plain reopen isn't enough). */
-const APP_V = "liepa-v51";
+const APP_V = "liepa-v52";
 let lastUpdCheck = 0;
 function applyUpdate(){
   if($("#scrim").classList.contains("show")){ toast("Yra nauja programėlės versija", "Atnaujinti", () => location.reload()); return; }
