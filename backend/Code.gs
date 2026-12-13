@@ -135,3 +135,6 @@ function getPhoto_(id) {
   if (!it.hasNext()) return out_({ ok: false, error: 'not_found' });
   return out_({ ok: true, data: Utilities.base64Encode(it.next().getBlob().getBytes()) });
 }
+
+/** Paleiskite vieną kartą redaktoriuje, kad Google leistų naudoti Drive nuotraukoms. */
+function setupPhotos() { Logger.log(photoDir_().getUrl()); }
