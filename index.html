@@ -306,7 +306,51 @@ nav button{flex:1;border:0;background:none;padding:6px 0;display:flex;flex-direc
 nav button svg{width:24px;height:24px}
 nav button.on{color:var(--accent)}
 
+/* first times (pirmieji kartai) */
+.gb.first .c{background:color-mix(in srgb,#e0a32e 24%,transparent)}
+.gb.first .cv{width:54px;height:54px;border-radius:50%;margin-bottom:3px;background:center/cover no-repeat;box-shadow:0 0 0 2px var(--card),0 0 0 4px #e0a32e}
+.tli.first .dot2{background:#e0a32e}.mk.first{background:#e0a32e}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);text-align:left;padding:0;display:flex;flex-direction:column}
+.fcard .ph{aspect-ratio:4/5;background:linear-gradient(150deg,#f3c968,#d97a4a) center/cover no-repeat;display:grid;place-items:center;font-size:40px;position:relative}
+.fcard .ph .n{position:absolute;right:7px;top:7px;background:rgba(0,0,0,.45);color:#fff;border-radius:10px;font-size:11px;padding:2px 7px}
+.fcard .tx{padding:8px 10px 10px}.fcard b{display:block;font-size:14px;line-height:1.25}.fcard small{color:var(--muted);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 11px;font-size:13px}
+.phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.phs .t{width:76px;height:76px;border-radius:12px;background:var(--soft) center/cover no-repeat;position:relative;border:1px solid var(--line)}
+.phs .t button{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#2a2622;color:#fff;font-size:13px;line-height:1}
+.phs label.t{display:grid;place-items:center;font-size:26px;color:var(--muted);cursor:pointer;border-style:dashed}
+.phs .t.busy::after{content:"";position:absolute;inset:0;border-radius:12px;background:rgba(255,255,255,.5)}
+#story{position:fixed;inset:0;z-index:40;background:#000;color:#fff;display:none;user-select:none;-webkit-user-select:none;touch-action:none;overflow:hidden}
+#story.show{display:block}
+#story .bg{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+#story .grad{position:absolute;inset:0;background:linear-gradient(160deg,#f3c968,#d9774a 55%,#9a4a6e)}
+#story .img{position:absolute;inset:0;background:center/contain no-repeat}
+#story .img.kb{animation:kb 7s ease-out both}
+@keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.06)}}
+#story .emo{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;padding-bottom:120px}
+#story .bars{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:4px;z-index:2}
+#story .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+#story .bars i b{display:block;height:100%;width:0;background:#fff}
+#story .top{position:absolute;left:12px;right:6px;top:calc(22px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;z-index:2;font-size:13px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#story .top span{flex:1}
+#story .top button{border:0;background:none;color:#fff;font-size:22px;padding:6px 10px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#story .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 20px calc(28px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.72));z-index:1}
+#story .cap .d{font-size:13px;opacity:.85;font-weight:600;letter-spacing:.02em}
+#story .cap h4{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:30px;line-height:1.1;margin:4px 0 6px}
+#story .cap p{margin:0;font-size:15px;line-height:1.4;opacity:.95;white-space:pre-wrap}
+#story .cap .fade{animation:capIn .5s ease-out both}
+@keyframes capIn{from{opacity:0;transform:translateY(12px)}}
+#story .spin{position:absolute;left:50%;top:45%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#story .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;z-index:3;background:rgba(0,0,0,.55)}
+#story .end h4{font-family:Fraunces,Georgia,serif;font-size:26px;margin:0}
+#story .end button{border:0;border-radius:14px;padding:12px 20px;font-weight:600;font-size:15px;background:#fff;color:#2a2622;min-width:200px}
+#story .end button.g{background:rgba(255,255,255,.18);color:#fff}
+
 /* sheet */
+
 .scrim{position:fixed;inset:0;background:rgba(20,15,10,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}
 .scrim.show{display:flex}
 .sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .18s ease-out}
@@ -836,6 +880,7 @@ function renderHome(){
       ${gridBtn("diaper","🧷","Sauskelnės", sinceTxt(lDiaper,now), false, 0, lDiaper ? `<b>${describe(lDiaper).d}</b> · ${hm(lDiaper.s)}` : "")}
       ${gridBtn("bath","🛁","Maudynės", lBath ? daysAgo(lBath.s) : "dar nėra", false, 0, lBath ? new Date(lBath.s).toLocaleDateString("lt-LT",{month:"long",day:"numeric"}) : "")}
       ${a.weeks>=17 || lSolid ? gridBtn("solid","🥣","Košė", sinceTxt(lSolid,now), false, 0, lSolid ? esc(lSolid.d.food||"") : "") : ""}
+      ${firstTile()}
     </div>`;
   }
 
@@ -878,7 +923,7 @@ function renderHome(){
       <div style="font-weight:700">${esc(wk.t)}</div><div class="muted small" style="margin-top:2px">${esc(wk.x)}</div></div>`;
   }
   h += `<p class="disc">Patarimai yra bendro pobūdžio ir nepakeičia gydytojo konsultacijos.</p>`;
-  $("#pg-home").innerHTML = h;
+  $("#pg-home").innerHTML = h; hydratePhotos($("#pg-home"));
 }
 function daysAgo(ms){ const d = Math.round((dayStart(Date.now()) - dayStart(ms))/DAY);
   return d<=0 ? "šiandien" : d===1 ? "vakar" : `prieš ${d} ${pl(d,["dieną","dienas","dienų"])}`; }
@@ -913,9 +958,10 @@ function describe(e){
   if(e.t==="bath") return {t:"Maudynės", d:""};
   if(e.t==="weight") return {t:"Svoris ir ūgis", d:[+d.g?fmtKg(d.g):"", +d.h?`${String(d.h).replace(".",",")} cm`:"", +d.hc?`galva ${String(d.hc).replace(".",",")} cm`:""].filter(Boolean).join(" · ")};
   if(e.t==="vaccine") return {t:"Skiepas", d:d.name||""};
+  if(e.t==="first") return {t:"Pirmas kartas", d:(d.title||"")+(d.ph?.length?` · 📷 ${d.ph.length}`:"")};
   return {t:e.t, d:""};
 }
-const ICON = {feed:"🍼", sleep:"😴", pump:"🥛", diaper:"🧷", bath:"🛁", weight:"⚖️", vaccine:"💉"};
+const ICON = {feed:"🍼", sleep:"😴", pump:"🥛", diaper:"🧷", bath:"🛁", weight:"⚖️", vaccine:"💉", first:"⭐"};
 /* =========================================================
    Render: Stats
    ========================================================= */
@@ -1625,6 +1671,7 @@ function addSheet(){
 }
 
 function editSheet(e, isNew){
+  if(e.t==="first") return firstSheet(e, isNew);
   e = JSON.parse(JSON.stringify(e)); const d = e.d = e.d||{};
   const run = e.e==null;
   const TT = {pump:"Pieno nutraukimas", diaper:"Sauskelnės", bath:"Maudynės", weight:"Svoris ir ūgis", vaccine:"Skiepas", sleep:"Miegas"};
@@ -1869,6 +1916,218 @@ function toast(msg, btn, fn){
   $("#toast").classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>$("#toast").classList.remove("show"), btn?5000:2200);
 }
 
+/* =========================================================
+   Pirmieji kartai (first times) – photos + story view
+   ========================================================= */
+const FIRST_SUG = ["Pirmoji šypsena","Pirmasis juokas","Pirmą kartą apsivertė","Pirmoji košė","Pirmasis dantukas","Pirmą kartą atsisėdo","Pirmą kartą šliaužė","Pirmą kartą ropojo","Pirmą kartą atsistojo","Pirmieji žingsniai","Pirmasis žodis","Pirmą kartą pamojavo","Pirmą kartą paplojo","Pirmosios Kalėdos","Pirmoji kelionė","Pirmą kartą prie jūros","Pirmasis kirpimas","Pirmasis gimtadienis"];
+function firsts(){ return list().filter(e=>e.t==="first").sort((a,b)=>a.s-b.s); }
+function fmtDate(ms){ return new Date(ms).toLocaleDateString("lt-LT",{year:"numeric",month:"long",day:"numeric"}); }
+function dateInput(ms){ const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function ageAt(ms){ const a = age(ms);
+  if(a.days < 31) return `${a.days} ${pl(a.days,["diena","dienos","dienų"])}`;
+  return `${a.months} mėn.${a.mdays?` ${a.mdays} d.`:""}`; }
+
+/* photo store: blobs in IndexedDB, uploads queued for the sync server (Google Drive) */
+let _pdb;
+function pdb(){ return _pdb ||= new Promise((ok, no) => { const r = indexedDB.open("liepa-photos", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("p"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); }
+async function pGet(id){ try{ const db = await pdb(); return await new Promise(ok => { const r = db.transaction("p").objectStore("p").get(id); r.onsuccess = () => ok(r.result||null); r.onerror = () => ok(null); }); }catch(e){ return null; } }
+async function pPut(id, blob){ const db = await pdb(); return new Promise((ok,no) => { const t = db.transaction("p","readwrite"); t.objectStore("p").put(blob, id); t.oncomplete = () => ok(); t.onerror = () => no(t.error); }); }
+let phq = LS.get("lp_phq", []);           // photo ids not yet uploaded
+const purl = {}, pMiss = {};
+async function photoUrl(id){
+  if(!id) return null;
+  if(typeof purl[id]==="string") return purl[id];
+  if(purl[id]) return purl[id];
+  return purl[id] = (async () => {
+    let b = await pGet(id);
+    if(!b && cfg.url && navigator.onLine && !(pMiss[id] > Date.now() - 60e3)){
+      try{
+        const j = await (await fetch(`${cfg.url}?photo=${encodeURIComponent(id)}&key=${encodeURIComponent(cfg.key)}`)).json();
+        if(j.ok && j.data){ const bin = atob(j.data), u8 = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
+          b = new Blob([u8], {type:"image/jpeg"}); await pPut(id, b); }
+      }catch(e){}
+    }
+    if(!b){ pMiss[id] = Date.now(); delete purl[id]; return null; }
+    return purl[id] = URL.createObjectURL(b);
+  })();
+}
+function hydratePhotos(root){
+  (root||document).querySelectorAll("[data-ph]").forEach(el => { const id = el.dataset.ph;
+    const set = u => { if(u) el.style.backgroundImage = `url("${u}")`; };
+    if(typeof purl[id]==="string") set(purl[id]); else photoUrl(id).then(set); });
+}
+async function shrink(file){
+  const src = URL.createObjectURL(file);
+  try{
+    const img = await new Promise((ok,no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    const k = Math.min(1, 1600/Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth*k); c.height = Math.round(img.naturalHeight*k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((ok,no) => c.toBlob(b => b ? ok(b) : no(new Error("jpeg")), "image/jpeg", 0.82));
+  } finally { URL.revokeObjectURL(src); }
+}
+const blobB64 = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(b); });
+let phBusy = false;
+async function uploadPhotos(){
+  if(!cfg.url || !navigator.onLine || !phq.length || phBusy) return; phBusy = true;
+  try{
+    for(const id of phq.slice()){
+      const b = await pGet(id);
+      if(b){
+        const res = await fetch(cfg.url, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({key:cfg.key, photo:{id, data: await blobB64(b)}})});
+        const j = await res.json(); if(!(j.ok && j.photo===id)) break;   // server without photo support yet – try again later
+      }
+      phq = phq.filter(x=>x!==id); LS.set("lp_phq", phq);
+    }
+  }catch(e){} finally { phBusy = false; }
+}
+
+function firstTile(){
+  const fs = firsts(), lf = fs[fs.length-1], cov = [...fs].reverse().find(e=>e.d?.ph?.length);
+  return `<button class="gb first" data-act-row="first">${cov ? `<span class="cv" data-ph="${cov.d.ph[0]}"></span>` : `<span class="c">⭐</span>`}<span class="l">Pirmieji kartai</span>
+    <span class="s">${fs.length ? `${fs.length} ${pl(fs.length,["akimirka","akimirkos","akimirkų"])}` : "dar nėra"}</span>${lf ? `<span class="i"><b>${esc(lf.d?.title||"")}</b><br>${daysAgo(lf.s)}</span>` : ""}</button>`;
+}
+function firstsSheet(){
+  const fs = firsts().reverse();
+  openSheet(`<h3>⭐ Pirmieji kartai</h3>
+    <div class="btns" style="margin-top:0">${fs.length?`<button class="btn pri" id="fsPlay">▶ Žiūrėti istoriją</button>`:""}<button class="btn ${fs.length?"":"pri"}" id="fsAdd">＋ Naujas</button></div>
+    ${fs.length ? `<div class="fgrid">${fs.map(e=>{ const ph = e.d?.ph||[];
+        return `<button class="fcard" data-fs="${e.id}"><div class="ph" ${ph[0]?`data-ph="${ph[0]}"`:""}>${ph[0]?"":"⭐"}${ph.length>1?`<span class="n">${ph.length} 📷</span>`:""}</div>
+          <div class="tx"><b>${esc(e.d?.title||"")}</b><small>${fmtDate(e.s)} · ${ageAt(e.s)}</small></div></button>`; }).join("")}</div>`
+      : `<div class="muted" style="margin-top:14px">Čia kaupsis jos pirmieji kartai – su nuotraukomis ir pastabomis. Vėliau visus galėsite peržiūrėti kaip istoriją.</div>`}`);
+  hydratePhotos($("#sheet"));
+  $("#sheet").onclick = ev => {
+    if(ev.target.closest("#fsAdd")) return firstSheet({id:uid(), t:"first", s:Date.now(), e:Date.now(), d:{title:"", ph:[]}}, true);
+    if(ev.target.closest("#fsPlay")){ closeSheet(); return openStory(); }
+    const c = ev.target.closest("[data-fs]"); if(c){ closeSheet(); openStory(c.dataset.fs); } };
+}
+function firstSheet(e, isNew){
+  e = JSON.parse(JSON.stringify(e)); const d = e.d = e.d||{}; const ph = (d.ph||[]).slice();
+  const used = new Set(firsts().map(x=>(x.d?.title||"").toLowerCase()));
+  const sug = FIRST_SUG.filter(x=>!used.has(x.toLowerCase())).slice(0, 8);
+  openSheet(`<h3>${isNew?"⭐ Naujas pirmas kartas":"Taisyti pirmą kartą"}</h3>
+    <label class="f">Kas nutiko?</label><input class="in" id="fT" placeholder="pvz. Pirmasis juokas" value="${esc(d.title)}">
+    ${isNew && sug.length ? `<div class="chips" id="fSug">${sug.map(x=>`<button type="button">${esc(x)}</button>`).join("")}</div>` : ""}
+    <label class="f">Data</label><input class="in" id="fD" type="date" value="${dateInput(e.s)}" max="${dateInput(Date.now())}">
+    <label class="f">Nuotraukos</label><div class="phs" id="fPh"></div>
+    <input type="file" id="fFile" accept="image/*" multiple hidden>
+    <label class="f">Pastaba</label><textarea class="in" id="fN" rows="3" placeholder="Kaip tai nutiko? Kas buvo šalia?">${esc(e.n)}</textarea>
+    <div class="btns">${isNew?"":`<button class="btn del" id="fDel">Ištrinti</button>`}<button class="btn" id="fCancel">Atšaukti</button><button class="btn pri" id="fSave">Išsaugoti</button></div>`);
+  const box = $("#fPh");
+  const draw = () => { box.innerHTML = ph.map((id,i)=>`<div class="t" data-ph="${id}"><button type="button" data-rm="${i}">✕</button></div>`).join("")
+    + (ph.length < 10 ? `<label class="t" for="fFile">📷</label>` : ""); hydratePhotos(box); };
+  draw();
+  $("#sheet").onclick = ev => {
+    const c = ev.target.closest("#fSug button"); if(c){ $("#fT").value = c.textContent; c.parentNode.querySelectorAll("button").forEach(x=>x.style.borderColor = x===c ? "var(--accent)" : ""); return; }
+    const rm = ev.target.closest("[data-rm]"); if(rm){ ph.splice(+rm.dataset.rm, 1); draw(); } };
+  $("#fFile").onchange = async ev => {
+    const files = [...ev.target.files].slice(0, 10 - ph.length); ev.target.value = "";
+    for(const f of files){
+      box.insertAdjacentHTML("beforeend", `<div class="t busy" id="fBusy"></div>`);
+      try{ const b = await shrink(f), id = "ph" + uid(); await pPut(id, b); ph.push(id); }
+      catch(err){ toast("Nepavyko įkelti nuotraukos"); }
+      draw();
+    } };
+  $("#fCancel").onclick = closeSheet;
+  if($("#fDel")) $("#fDel").onclick = () => { closeSheet(); remove(entries[e.id] || e); };
+  $("#fSave").onclick = () => {
+    const t = $("#fT").value.trim(); if(!t){ $("#fT").focus(); return; }
+    const dv = $("#fD").value;
+    if(dv){ const [y,m,dd] = dv.split("-").map(Number), o = new Date(e.s);
+      if(!(o.getFullYear()===y && o.getMonth()===m-1 && o.getDate()===dd)) e.s = new Date(y, m-1, dd, 12, 0).getTime(); }
+    e.e = e.s; d.title = t; d.ph = ph; e.n = $("#fN").value.trim();
+    const had = entries[e.id]?.d?.ph || [];
+    phq = phq.concat(ph.filter(id => !had.includes(id) && !phq.includes(id))); LS.set("lp_phq", phq);
+    closeSheet(); put(e); toast("⭐ Išsaugota"); uploadPhotos(); };
+}
+
+/* Story view: full screen, one frame per photo, tap right/left, hold to pause, swipe down to close */
+let ST = null;
+function openStory(startId){
+  const fs = firsts(); if(!fs.length) return;
+  const frames = fs.flatMap(e => (e.d?.ph?.length ? e.d.ph : [null]).map((ph, i) => ({e, ph, i})));
+  const at = startId ? frames.findIndex(f=>f.e.id===startId) : 0;
+  let el = $("#story");
+  if(!el){ el = document.createElement("div"); el.id = "story"; document.body.appendChild(el); wireStory(el); }
+  if(ST) cancelAnimationFrame(ST.raf);
+  ST = {frames, idx: Math.max(0, at), acc:0, last:0, ready:false, paused:false, done:false, dur:6500, raf:0};
+  el.innerHTML = `<div class="bg"></div><div class="grad"></div><div class="img"></div><div class="emo"></div><div class="spin hide"></div>
+    <div class="bars">${frames.map(()=>`<i><b></b></i>`).join("")}</div>
+    <div class="top"><span>⭐ ${esc(baby().name)} · pirmieji kartai</span><button data-s="edit" aria-label="Taisyti">✎</button><button data-s="close" aria-label="Uždaryti">✕</button></div>
+    <div class="cap"></div>`;
+  el.classList.add("show");
+  if(!history.state?.story) history.pushState({story:1}, "");
+  showFrame(); ST.raf = requestAnimationFrame(storyLoop);
+}
+async function showFrame(){
+  const S = ST, el = $("#story"), f = S.frames[S.idx], e = f.e, d = e.d||{};
+  S.acc = 0; S.ready = false; S.done = false; el.querySelector(".end")?.remove();
+  el.querySelectorAll(".bars b").forEach((b,i) => b.style.width = i < S.idx ? "100%" : "0");
+  el.querySelector(".cap").innerHTML = `<div class="fade"><div class="d">${fmtDate(e.s)} · ${ageAt(e.s)}</div><h4>${esc(d.title)}</h4>${e.n?`<p>${esc(e.n)}</p>`:""}</div>`;
+  const img = el.querySelector(".img"), bg = el.querySelector(".bg"), grad = el.querySelector(".grad"), emo = el.querySelector(".emo"), sp = el.querySelector(".spin");
+  img.classList.remove("kb"); img.style.backgroundImage = bg.style.backgroundImage = ""; emo.textContent = "";
+  if(!f.ph){ grad.classList.remove("hide"); emo.textContent = "⭐"; S.ready = true; return; }
+  grad.classList.add("hide"); sp.classList.remove("hide");
+  const my = S.idx, u = await photoUrl(f.ph);
+  if(ST!==S || S.idx!==my) return;
+  sp.classList.add("hide");
+  if(u){ img.style.backgroundImage = bg.style.backgroundImage = `url("${u}")`; void img.offsetWidth; img.classList.add("kb"); }
+  else { grad.classList.remove("hide"); emo.textContent = "📷"; }
+  S.ready = true;
+  const nx = S.frames[S.idx+1]; if(nx?.ph) photoUrl(nx.ph);   // preload
+}
+function storyLoop(ts){
+  const S = ST; if(!S) return;
+  const dt = S.last ? Math.min(100, ts - S.last) : 0; S.last = ts;
+  if(S.ready && !S.paused && !S.done){
+    S.acc += dt;
+    const b = $("#story").querySelectorAll(".bars b")[S.idx]; if(b) b.style.width = Math.min(100, S.acc/S.dur*100) + "%";
+    if(S.acc >= S.dur) storyGo(1);
+  }
+  S.raf = requestAnimationFrame(storyLoop);
+}
+function storyGo(n){
+  const S = ST; if(!S) return;
+  if(S.done){ if(n < 0){ S.idx = S.frames.length - 1; showFrame(); } return; }
+  const j = S.idx + n;
+  if(j < 0){ S.acc = 0; return; }
+  if(j >= S.frames.length) return storyEnd();
+  S.idx = j; showFrame();
+}
+function storyEnd(){
+  const S = ST, el = $("#story"); S.done = true;
+  el.querySelectorAll(".bars b").forEach(b => b.style.width = "100%");
+  el.insertAdjacentHTML("beforeend", `<div class="end"><div style="font-size:54px">💛</div><h4>Tai visi jos pirmieji kartai</h4>
+    <div class="muted" style="color:#fff;opacity:.8;margin-bottom:6px">${S.frames.length} ${pl(S.frames.length,["akimirka","akimirkos","akimirkų"])} · kol kas</div>
+    <button data-s="replay">↺ Žiūrėti iš naujo</button><button data-s="add" class="g">＋ Pridėti naują</button><button data-s="close" class="g">Uždaryti</button></div>`);
+}
+function closeStory(fromPop){
+  if(!ST) return; cancelAnimationFrame(ST.raf); ST = null;
+  $("#story").classList.remove("show");
+  if(!fromPop && history.state?.story) history.back();
+}
+addEventListener("popstate", () => { if(ST) closeStory(true); });
+addEventListener("keydown", ev => { if(!ST) return; if(ev.key==="Escape") closeStory(); if(ev.key==="ArrowRight") storyGo(1); if(ev.key==="ArrowLeft") storyGo(-1); });
+function wireStory(el){
+  let p = null;
+  el.addEventListener("pointerdown", ev => { if(ev.target.closest("button")) return; p = {x:ev.clientX, y:ev.clientY, t:Date.now()}; if(ST) ST.paused = true; });
+  el.addEventListener("pointerup", ev => {
+    if(!p || !ST) { p = null; return; }
+    const dx = ev.clientX - p.x, dy = ev.clientY - p.y, dt = Date.now() - p.t; p = null; ST.paused = false;
+    if(dy > 90 && Math.abs(dy) > Math.abs(dx)) return closeStory();
+    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) return storyGo(dx < 0 ? 1 : -1);
+    if(dt < 300 && Math.abs(dx) < 20 && Math.abs(dy) < 20) storyGo(ev.clientX < innerWidth * 0.3 ? -1 : 1);
+  });
+  el.addEventListener("pointercancel", () => { p = null; if(ST) ST.paused = false; });
+  el.addEventListener("contextmenu", ev => ev.preventDefault());
+  el.addEventListener("click", ev => { const b = ev.target.closest("[data-s]"); if(!b || !ST) return; const s = b.dataset.s;
+    if(s==="close") closeStory();
+    if(s==="replay"){ ST.idx = 0; showFrame(); }
+    if(s==="edit"){ const e = entries[ST.frames[ST.idx].e.id]; closeStory(); if(e) firstSheet(e); }
+    if(s==="add"){ closeStory(); firstSheet({id:uid(), t:"first", s:Date.now(), e:Date.now(), d:{title:"", ph:[]}}, true); } });
+}
+
 /* ---------- event wiring ---------- */
 document.addEventListener("click", ev => {
   const ar = ev.target.closest("[data-act-row]");
@@ -1879,6 +2138,7 @@ document.addEventListener("click", ev => {
     if(k==="pump"){ const p = run.find(e=>e.t==="pump"); if(p){ stopEntry(p); editSheet(p); } else editSheet({id:uid(), t:"pump", s:Date.now(), e:Date.now(), d:{l:"",r:""}}, true); }
     if(k==="diaper") diaperSheet();
     if(k==="bath") editSheet({id:uid(), t:"bath", s:Date.now(), e:Date.now(), d:{}}, true);
+    if(k==="first") firstsSheet();
     if(k==="solid") editSheet({id:uid(), t:"feed", s:Date.now(), e:Date.now(), d:{m:"solid", food:""}}, true);
     return; }
   const q = ev.target.closest("[data-q]");
@@ -1986,7 +2246,7 @@ async function sync(){
       const cur = entries[it.id];
       if(JSON.stringify(cur)!==JSON.stringify(it)){ entries[it.id] = it; changed = true; }   // server copy is the truth unless we have a pending local edit
     }
-    since = j.now; LS.set("lp_since", since); saveLocal(); setSync("ok");
+    since = j.now; LS.set("lp_since", since); saveLocal(); setSync("ok"); uploadPhotos();
     if(changed && !$("#scrim").classList.contains("show")) render();
   }catch(err){
     setSync("err");
@@ -2004,7 +2264,7 @@ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("messa
 });
 /* Automatic updates: compare this page's version with the published one when the app is opened or
    brought back to the screen (iPhone keeps home-screen apps suspended, so a plain reopen isn't enough). */
-const APP_V = "liepa-v46";
+const APP_V = "liepa-v49";
 let lastUpdCheck = 0;
 function applyUpdate(){
   if($("#scrim").classList.contains("show")){ toast("Yra nauja programėlės versija", "Atnaujinti", () => location.reload()); return; }

@@ -30,6 +30,10 @@ function out_(o) {
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.photo) {
+    if (p.key !== KEY) return out_({ ok: false, error: 'unauthorized' });
+    return getPhoto_(String(p.photo));
+  }
   if (p.status) {
     if (p.key !== KEY) return out_({ ok: false, error: 'unauthorized' });
     return out_(status_());
@@ -75,6 +79,7 @@ function doPost(e) {
   let body;
   try { body = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'bad_json' }); }
   if (body.key !== KEY) return out_({ ok: false, error: 'unauthorized' });
+  if (body.photo) return savePhoto_(body.photo);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -106,4 +111,27 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------- Nuotraukos („Pirmieji kartai“) – saugomos Google Drive aplanke „Liepa – nuotraukos“ ---------- */
+function photoDir_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('PHOTO_DIR');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  const f = DriveApp.createFolder('Liepa – nuotraukos');
+  props.setProperty('PHOTO_DIR', f.getId());
+  return f;
+}
+const PHOTO_ID_ = /^[A-Za-z0-9_-]{4,40}$/;
+function savePhoto_(p) {
+  if (!p || !PHOTO_ID_.test(p.id || '') || !p.data) return out_({ ok: false, error: 'bad_photo' });
+  const dir = photoDir_(), name = p.id + '.jpg';
+  if (!dir.getFilesByName(name).hasNext()) dir.createFile(Utilities.newBlob(Utilities.base64Decode(p.data), 'image/jpeg', name));
+  return out_({ ok: true, photo: p.id });
+}
+function getPhoto_(id) {
+  if (!PHOTO_ID_.test(id)) return out_({ ok: false, error: 'bad_photo' });
+  const it = photoDir_().getFilesByName(id + '.jpg');
+  if (!it.hasNext()) return out_({ ok: false, error: 'not_found' });
+  return out_({ ok: true, data: Utilities.base64Encode(it.next().getBlob().getBytes()) });
 }
