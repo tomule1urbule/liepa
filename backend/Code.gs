@@ -30,6 +30,10 @@ function out_(o) {
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.part != null && p.vid) {
+    if (p.key !== KEY) return out_({ ok: false, error: 'unauthorized' });
+    return getPart_(String(p.vid), +p.part);
+  }
   if (p.photo) {
     if (p.key !== KEY) return out_({ ok: false, error: 'unauthorized' });
     return getPhoto_(String(p.photo));
@@ -80,6 +84,7 @@ function doPost(e) {
   try { body = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'bad_json' }); }
   if (body.key !== KEY) return out_({ ok: false, error: 'unauthorized' });
   if (body.photo) return savePhoto_(body.photo);
+  if (body.part) return savePart_(body.part);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -132,6 +137,21 @@ function savePhoto_(p) {
 function getPhoto_(id) {
   if (!PHOTO_ID_.test(id)) return out_({ ok: false, error: 'bad_photo' });
   const it = photoDir_().getFilesByName(id + '.jpg');
+  if (!it.hasNext()) return out_({ ok: false, error: 'not_found' });
+  return out_({ ok: true, data: Utilities.base64Encode(it.next().getBlob().getBytes()) });
+}
+
+/* Vaizdo įrašai saugomi dalimis (po ~3 MB): <id>.<nr>.part */
+function savePart_(p) {
+  const i = Math.floor(+p.i);
+  if (!p || !PHOTO_ID_.test(p.id || '') || !(i >= 0 && i < 500) || !p.data) return out_({ ok: false, error: 'bad_part' });
+  const dir = photoDir_(), name = p.id + '.' + i + '.part';
+  if (!dir.getFilesByName(name).hasNext()) dir.createFile(Utilities.newBlob(Utilities.base64Decode(p.data), 'application/octet-stream', name));
+  return out_({ ok: true, part: p.id + '.' + i });
+}
+function getPart_(id, i) {
+  if (!PHOTO_ID_.test(id) || !(i >= 0 && i < 500)) return out_({ ok: false, error: 'bad_part' });
+  const it = photoDir_().getFilesByName(id + '.' + Math.floor(i) + '.part');
   if (!it.hasNext()) return out_({ ok: false, error: 'not_found' });
   return out_({ ok: true, data: Utilities.base64Encode(it.next().getBlob().getBytes()) });
 }

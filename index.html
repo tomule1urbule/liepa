@@ -327,6 +327,9 @@ nav button.on{color:var(--accent)}
 #story .bg{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(28px) brightness(.55);transform:scale(1.1)}
 #story .grad{position:absolute;inset:0;background:linear-gradient(160deg,#f3c968,#d9774a 55%,#9a4a6e)}
 #story .img{position:absolute;inset:0;background:center/contain no-repeat}
+#story .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
+.fcard .ph .pl,.phs .t .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:17px;pointer-events:none}
+.phs .t .pl{width:30px;height:30px;font-size:12px}
 #story .img.kb{animation:kb 7s ease-out both}
 @keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.06)}}
 #story .emo{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;padding-bottom:120px}
@@ -1968,13 +1971,58 @@ async function shrink(file){
   } finally { URL.revokeObjectURL(src); }
 }
 const blobB64 = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(b); });
+const isVid = id => /^vd/.test(id||"");
+const thumbOf = id => isVid(id) ? id + "p" : id;
+const VCH = 3*1024*1024, MAXV = 200*1024*1024;   // video chunk size / max video size
+let vprog = LS.get("lp_vprog", {});               // video id -> next part to upload
+const vurl = {};
+async function videoUrl(id, meta){
+  if(vurl[id]) return vurl[id];
+  let b = await pGet(id);
+  if(!b && cfg.url && navigator.onLine && meta?.n){
+    try{
+      const parts = [];
+      for(let i=0; i<meta.n; i++){
+        const j = await (await fetch(`${cfg.url}?part=${i}&vid=${encodeURIComponent(id)}&key=${encodeURIComponent(cfg.key)}`)).json();
+        if(!j.ok || !j.data) throw new Error("part");
+        const bin = atob(j.data), u8 = new Uint8Array(bin.length); for(let k=0;k<bin.length;k++) u8[k] = bin.charCodeAt(k);
+        parts.push(u8);
+      }
+      b = new Blob(parts, {type: meta.t || "video/mp4"}); await pPut(id, b);
+    }catch(e){ b = null; }
+  }
+  return b ? (vurl[id] = URL.createObjectURL(b)) : null;
+}
+async function videoInfo(file){   // duration + a poster frame
+  const src = URL.createObjectURL(file), v = document.createElement("video");
+  v.muted = true; v.playsInline = true; v.setAttribute("playsinline",""); v.preload = "auto"; v.src = src;
+  try{
+    await new Promise((ok,no) => { v.onloadedmetadata = ok; v.onerror = no; setTimeout(()=>no(new Error("timeout")), 15000); });
+    const dur = isFinite(v.duration) ? v.duration : 0;
+    await new Promise(ok => { v.onseeked = ok; v.currentTime = Math.min(0.5, dur/2 || 0.1); setTimeout(ok, 4000); });
+    let poster = null;
+    try{ const k = Math.min(1, 900/Math.max(v.videoWidth||1, v.videoHeight||1)), c = document.createElement("canvas");
+      c.width = Math.max(2, Math.round(v.videoWidth*k)); c.height = Math.max(2, Math.round(v.videoHeight*k));
+      c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); poster = await new Promise(ok => c.toBlob(ok, "image/jpeg", .8)); }catch(e){}
+    return {dur, poster};
+  } finally { URL.revokeObjectURL(src); }
+}
 let phBusy = false;
 async function uploadPhotos(){
   if(!cfg.url || !navigator.onLine || !phq.length || phBusy) return; phBusy = true;
   try{
     for(const id of phq.slice()){
       const b = await pGet(id);
-      if(b){
+      if(b && isVid(id)){
+        const n = Math.ceil(b.size / VCH);
+        for(let i = vprog[id]||0; i < n; i++){
+          const data = await blobB64(b.slice(i*VCH, (i+1)*VCH));
+          const j = await (await fetch(cfg.url, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({key:cfg.key, part:{id, i, data}})})).json();
+          if(!(j.ok && j.part===id+"."+i)) throw new Error("part");
+          vprog[id] = i+1; LS.set("lp_vprog", vprog);
+        }
+        delete vprog[id]; LS.set("lp_vprog", vprog);
+      } else if(b){
         const res = await fetch(cfg.url, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({key:cfg.key, photo:{id, data: await blobB64(b)}})});
         const j = await res.json(); if(!(j.ok && j.photo===id)) break;   // server without photo support yet – try again later
       }
@@ -1985,7 +2033,7 @@ async function uploadPhotos(){
 
 function firstTile(){
   const fs = firsts(), lf = fs[fs.length-1], cov = [...fs].reverse().find(e=>e.d?.ph?.length);
-  return `<button class="gb first" data-act-row="first">${cov ? `<span class="cv" data-ph="${cov.d.ph[0]}"></span>` : `<span class="c">⭐</span>`}<span class="l">Pirmieji kartai</span>
+  return `<button class="gb first" data-act-row="first">${cov ? `<span class="cv" data-ph="${thumbOf(cov.d.ph[0])}"></span>` : `<span class="c">⭐</span>`}<span class="l">Pirmieji kartai</span>
     <span class="s">${fs.length ? `${fs.length} ${pl(fs.length,["akimirka","akimirkos","akimirkų"])}` : "dar nėra"}</span>${lf ? `<span class="i"><b>${esc(lf.d?.title||"")}</b><br>${daysAgo(lf.s)}</span>` : ""}</button>`;
 }
 function firstsSheet(){
@@ -1993,7 +2041,7 @@ function firstsSheet(){
   openSheet(`<h3>⭐ Pirmieji kartai</h3>
     <div class="btns" style="margin-top:0">${fs.length?`<button class="btn pri" id="fsPlay">▶ Žiūrėti istoriją</button>`:""}<button class="btn ${fs.length?"":"pri"}" id="fsAdd">＋ Naujas</button></div>
     ${fs.length ? `<div class="fgrid">${fs.map(e=>{ const ph = e.d?.ph||[];
-        return `<button class="fcard" data-fs="${e.id}"><div class="ph" ${ph[0]?`data-ph="${ph[0]}"`:""}>${ph[0]?"":"⭐"}${ph.length>1?`<span class="n">${ph.length} 📷</span>`:""}</div>
+        return `<button class="fcard" data-fs="${e.id}"><div class="ph" ${ph[0]?`data-ph="${thumbOf(ph[0])}"`:""}>${ph[0]?"":"⭐"}${isVid(ph[0])?`<span class="pl">▶</span>`:""}${ph.length>1?`<span class="n">${ph.length} ${ph.some(isVid)?"🎞":"📷"}</span>`:""}</div>
           <div class="tx"><b>${esc(e.d?.title||"")}</b><small>${fmtDate(e.s)} · ${ageAt(e.s)}</small></div></button>`; }).join("")}</div>`
       : `<div class="muted" style="margin-top:14px">Čia kaupsis jos pirmieji kartai – su nuotraukomis ir pastabomis. Vėliau visus galėsite peržiūrėti kaip istoriją.</div>`}`);
   hydratePhotos($("#sheet"));
@@ -2003,30 +2051,40 @@ function firstsSheet(){
     const c = ev.target.closest("[data-fs]"); if(c){ closeSheet(); openStory(c.dataset.fs); } };
 }
 function firstSheet(e, isNew){
-  e = JSON.parse(JSON.stringify(e)); const d = e.d = e.d||{}; const ph = (d.ph||[]).slice();
+  e = JSON.parse(JSON.stringify(e)); const d = e.d = e.d||{}; const ph = (d.ph||[]).slice(), vm = Object.assign({}, d.vm||{});
   const used = new Set(firsts().map(x=>(x.d?.title||"").toLowerCase()));
   const sug = FIRST_SUG.filter(x=>!used.has(x.toLowerCase())).slice(0, 8);
   openSheet(`<h3>${isNew?"⭐ Naujas pirmas kartas":"Taisyti pirmą kartą"}</h3>
     <label class="f">Kas nutiko?</label><input class="in" id="fT" placeholder="pvz. Pirmasis juokas" value="${esc(d.title)}">
     ${isNew && sug.length ? `<div class="chips" id="fSug">${sug.map(x=>`<button type="button">${esc(x)}</button>`).join("")}</div>` : ""}
     <label class="f">Data</label><input class="in" id="fD" type="date" value="${dateInput(e.s)}" max="${dateInput(Date.now())}">
-    <label class="f">Nuotraukos</label><div class="phs" id="fPh"></div>
-    <input type="file" id="fFile" accept="image/*" multiple hidden>
+    <label class="f">Nuotraukos ir vaizdo įrašai</label><div class="phs" id="fPh"></div>
+    <input type="file" id="fFile" accept="image/*,video/*" multiple hidden>
     <label class="f">Pastaba</label><textarea class="in" id="fN" rows="3" placeholder="Kaip tai nutiko? Kas buvo šalia?">${esc(e.n)}</textarea>
     <div class="btns">${isNew?"":`<button class="btn del" id="fDel">Ištrinti</button>`}<button class="btn" id="fCancel">Atšaukti</button><button class="btn pri" id="fSave">Išsaugoti</button></div>`);
   const box = $("#fPh");
-  const draw = () => { box.innerHTML = ph.map((id,i)=>`<div class="t" data-ph="${id}"><button type="button" data-rm="${i}">✕</button></div>`).join("")
+  const draw = () => { box.innerHTML = ph.map((id,i)=>`<div class="t" data-ph="${thumbOf(id)}">${isVid(id)?`<span class="pl">▶</span>`:""}<button type="button" data-rm="${i}">✕</button></div>`).join("")
     + (ph.length < 10 ? `<label class="t" for="fFile">📷</label>` : ""); hydratePhotos(box); };
   draw();
   $("#sheet").onclick = ev => {
     const c = ev.target.closest("#fSug button"); if(c){ $("#fT").value = c.textContent; c.parentNode.querySelectorAll("button").forEach(x=>x.style.borderColor = x===c ? "var(--accent)" : ""); return; }
-    const rm = ev.target.closest("[data-rm]"); if(rm){ ph.splice(+rm.dataset.rm, 1); draw(); } };
+    const rm = ev.target.closest("[data-rm]"); if(rm){ const [x] = ph.splice(+rm.dataset.rm, 1); delete vm[x]; draw(); } };
   $("#fFile").onchange = async ev => {
     const files = [...ev.target.files].slice(0, 10 - ph.length); ev.target.value = "";
     for(const f of files){
       box.insertAdjacentHTML("beforeend", `<div class="t busy" id="fBusy"></div>`);
-      try{ const b = await shrink(f), id = "ph" + uid(); await pPut(id, b); ph.push(id); }
-      catch(err){ toast("Nepavyko įkelti nuotraukos"); }
+      const video = /^video\//.test(f.type) || /\.(mov|mp4|m4v|webm|3gp)$/i.test(f.name);
+      try{
+        if(video){
+          if(f.size > MAXV){ toast("Vaizdo įrašas per didelis (> 200 MB) – rinkitės trumpesnį"); draw(); continue; }
+          const id = "vd" + uid(), info = await videoInfo(f).catch(() => ({dur:0, poster:null}));
+          await pPut(id, new Blob([f], {type: f.type || "video/mp4"}));
+          if(info.poster) await pPut(id + "p", info.poster);
+          vm[id] = {n: Math.ceil(f.size / VCH), t: f.type || "video/mp4", dur: Math.round(info.dur*10)/10, pp: !!info.poster};
+          ph.push(id);
+        } else { const b = await shrink(f), id = "ph" + uid(); await pPut(id, b); ph.push(id); }
+      }
+      catch(err){ toast(video ? "Nepavyko įkelti vaizdo įrašo" : "Nepavyko įkelti nuotraukos"); }
       draw();
     } };
   $("#fCancel").onclick = closeSheet;
@@ -2037,8 +2095,10 @@ function firstSheet(e, isNew){
     if(dv){ const [y,m,dd] = dv.split("-").map(Number), o = new Date(e.s);
       if(!(o.getFullYear()===y && o.getMonth()===m-1 && o.getDate()===dd)) e.s = new Date(y, m-1, dd, 12, 0).getTime(); }
     e.e = e.s; d.title = t; d.ph = ph; e.n = $("#fN").value.trim();
-    const had = entries[e.id]?.d?.ph || [];
-    phq = phq.concat(ph.filter(id => !had.includes(id) && !phq.includes(id))); LS.set("lp_phq", phq);
+    const vk = Object.fromEntries(Object.entries(vm).filter(([k]) => ph.includes(k))); if(Object.keys(vk).length) d.vm = vk; else delete d.vm;
+    const had = entries[e.id]?.d?.ph || [], fresh = ph.filter(id => !had.includes(id));
+    const up = [...fresh.filter(id => !isVid(id)), ...fresh.filter(id => isVid(id) && vm[id]?.pp).map(id => id + "p"), ...fresh.filter(isVid)];   // photos & posters first, videos last
+    phq = phq.concat(up.filter(id => !phq.includes(id))); LS.set("lp_phq", phq);
     closeSheet(); put(e); toast("⭐ Išsaugota"); uploadPhotos(); };
 }
 
@@ -2051,10 +2111,10 @@ function openStory(startId){
   let el = $("#story");
   if(!el){ el = document.createElement("div"); el.id = "story"; document.body.appendChild(el); wireStory(el); }
   if(ST) cancelAnimationFrame(ST.raf);
-  ST = {frames, idx: Math.max(0, at), acc:0, last:0, ready:false, paused:false, done:false, dur:6500, raf:0};
-  el.innerHTML = `<div class="bg"></div><div class="grad"></div><div class="img"></div><div class="emo"></div><div class="spin hide"></div>
+  ST = {frames, idx: Math.max(0, at), muted:false, vid:null, acc:0, last:0, ready:false, paused:false, done:false, dur:6500, raf:0};
+  el.innerHTML = `<div class="bg"></div><div class="grad"></div><div class="img"></div><video class="vid hide" playsinline preload="auto"></video><div class="emo"></div><div class="spin hide"></div>
     <div class="bars">${frames.map(()=>`<i><b></b></i>`).join("")}</div>
-    <div class="top"><span>⭐ ${esc(baby().name)} · pirmieji kartai</span><button data-s="edit" aria-label="Taisyti">✎</button><button data-s="close" aria-label="Uždaryti">✕</button></div>
+    <div class="top"><span>⭐ ${esc(baby().name)} · pirmieji kartai</span><button data-s="mute" class="hide" aria-label="Garsas">🔊</button><button data-s="edit" aria-label="Taisyti">✎</button><button data-s="close" aria-label="Uždaryti">✕</button></div>
     <div class="cap"></div>`;
   el.classList.add("show");
   if(!history.state?.story) history.pushState({story:1}, "");
@@ -2067,6 +2127,24 @@ async function showFrame(){
   el.querySelector(".cap").innerHTML = `<div class="fade"><div class="d">${fmtDate(e.s)} · ${ageAt(e.s)}</div><h4>${esc(d.title)}</h4>${e.n?`<p>${esc(e.n)}</p>`:""}</div>`;
   const img = el.querySelector(".img"), bg = el.querySelector(".bg"), grad = el.querySelector(".grad"), emo = el.querySelector(".emo"), sp = el.querySelector(".spin");
   img.classList.remove("kb"); img.style.backgroundImage = bg.style.backgroundImage = ""; emo.textContent = "";
+  const v = el.querySelector(".vid"), mb = el.querySelector('[data-s="mute"]');
+  v.onended = null; v.pause(); v.classList.add("hide"); S.vid = null; mb.classList.toggle("hide", !isVid(f.ph));
+  if(isVid(f.ph)){
+    grad.classList.add("hide"); sp.classList.remove("hide");
+    const my = S.idx, pu = await photoUrl(f.ph + "p");
+    if(ST!==S || S.idx!==my) return;
+    if(pu) img.style.backgroundImage = bg.style.backgroundImage = `url("${pu}")`;
+    const vu = await videoUrl(f.ph, d.vm?.[f.ph]);
+    if(ST!==S || S.idx!==my) return;
+    sp.classList.add("hide");
+    if(!vu){ if(!pu) grad.classList.remove("hide"); emo.textContent = "🎞"; S.ready = true; return; }
+    v.src = vu; v.muted = S.muted; v.classList.remove("hide"); S.vid = v;
+    v.onended = () => { if(ST===S && S.vid===v) storyGo(1); };
+    try{ await v.play(); }catch(err){ S.muted = v.muted = true; try{ await v.play(); }catch(e2){} }
+    mb.textContent = S.muted ? "🔇" : "🔊";
+    if(ST===S && S.idx===my) img.style.backgroundImage = "";
+    S.ready = true; return;
+  }
   if(!f.ph){ grad.classList.remove("hide"); emo.textContent = "⭐"; S.ready = true; return; }
   grad.classList.add("hide"); sp.classList.remove("hide");
   const my = S.idx, u = await photoUrl(f.ph);
@@ -2075,12 +2153,14 @@ async function showFrame(){
   if(u){ img.style.backgroundImage = bg.style.backgroundImage = `url("${u}")`; void img.offsetWidth; img.classList.add("kb"); }
   else { grad.classList.remove("hide"); emo.textContent = "📷"; }
   S.ready = true;
-  const nx = S.frames[S.idx+1]; if(nx?.ph) photoUrl(nx.ph);   // preload
+  const nx = S.frames[S.idx+1]; if(nx?.ph) photoUrl(thumbOf(nx.ph));   // preload
 }
 function storyLoop(ts){
   const S = ST; if(!S) return;
   const dt = S.last ? Math.min(100, ts - S.last) : 0; S.last = ts;
-  if(S.ready && !S.paused && !S.done){
+  if(S.ready && !S.done && S.vid){
+    const b = $("#story").querySelectorAll(".bars b")[S.idx]; if(b && S.vid.duration) b.style.width = Math.min(100, S.vid.currentTime/S.vid.duration*100) + "%";
+  } else if(S.ready && !S.paused && !S.done){
     S.acc += dt;
     const b = $("#story").querySelectorAll(".bars b")[S.idx]; if(b) b.style.width = Math.min(100, S.acc/S.dur*100) + "%";
     if(S.acc >= S.dur) storyGo(1);
@@ -2103,7 +2183,7 @@ function storyEnd(){
     <button data-s="replay">↺ Žiūrėti iš naujo</button><button data-s="add" class="g">＋ Pridėti naują</button><button data-s="close" class="g">Uždaryti</button></div>`);
 }
 function closeStory(fromPop){
-  if(!ST) return; cancelAnimationFrame(ST.raf); ST = null;
+  if(!ST) return; cancelAnimationFrame(ST.raf); ST.vid?.pause(); ST = null;
   $("#story").classList.remove("show");
   if(!fromPop && history.state?.story) history.back();
 }
@@ -2111,18 +2191,19 @@ addEventListener("popstate", () => { if(ST) closeStory(true); });
 addEventListener("keydown", ev => { if(!ST) return; if(ev.key==="Escape") closeStory(); if(ev.key==="ArrowRight") storyGo(1); if(ev.key==="ArrowLeft") storyGo(-1); });
 function wireStory(el){
   let p = null;
-  el.addEventListener("pointerdown", ev => { if(ev.target.closest("button")) return; p = {x:ev.clientX, y:ev.clientY, t:Date.now()}; if(ST) ST.paused = true; });
+  el.addEventListener("pointerdown", ev => { if(ev.target.closest("button")) return; p = {x:ev.clientX, y:ev.clientY, t:Date.now()}; if(ST){ ST.paused = true; ST.vid?.pause(); } });
   el.addEventListener("pointerup", ev => {
     if(!p || !ST) { p = null; return; }
-    const dx = ev.clientX - p.x, dy = ev.clientY - p.y, dt = Date.now() - p.t; p = null; ST.paused = false;
+    const dx = ev.clientX - p.x, dy = ev.clientY - p.y, dt = Date.now() - p.t; p = null; ST.paused = false; if(ST.vid && !ST.vid.ended) ST.vid.play().catch(()=>{});
     if(dy > 90 && Math.abs(dy) > Math.abs(dx)) return closeStory();
     if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) return storyGo(dx < 0 ? 1 : -1);
     if(dt < 300 && Math.abs(dx) < 20 && Math.abs(dy) < 20) storyGo(ev.clientX < innerWidth * 0.3 ? -1 : 1);
   });
-  el.addEventListener("pointercancel", () => { p = null; if(ST) ST.paused = false; });
+  el.addEventListener("pointercancel", () => { p = null; if(ST){ ST.paused = false; ST.vid?.play().catch(()=>{}); } });
   el.addEventListener("contextmenu", ev => ev.preventDefault());
   el.addEventListener("click", ev => { const b = ev.target.closest("[data-s]"); if(!b || !ST) return; const s = b.dataset.s;
     if(s==="close") closeStory();
+    if(s==="mute"){ ST.muted = !ST.muted; if(ST.vid){ ST.vid.muted = ST.muted; ST.vid.play().catch(()=>{}); } b.textContent = ST.muted ? "🔇" : "🔊"; }
     if(s==="replay"){ ST.idx = 0; showFrame(); }
     if(s==="edit"){ const e = entries[ST.frames[ST.idx].e.id]; closeStory(); if(e) firstSheet(e); }
     if(s==="add"){ closeStory(); firstSheet({id:uid(), t:"first", s:Date.now(), e:Date.now(), d:{title:"", ph:[]}}, true); } });
@@ -2264,7 +2345,7 @@ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("messa
 });
 /* Automatic updates: compare this page's version with the published one when the app is opened or
    brought back to the screen (iPhone keeps home-screen apps suspended, so a plain reopen isn't enough). */
-const APP_V = "liepa-v49";
+const APP_V = "liepa-v50";
 let lastUpdCheck = 0;
 function applyUpdate(){
   if($("#scrim").classList.contains("show")){ toast("Yra nauja programėlės versija", "Atnaujinti", () => location.reload()); return; }
