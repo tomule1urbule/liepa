@@ -833,7 +833,6 @@ function renderHome(){
       ${gridBtn("bottle","🍼","Buteliukas", sinceTxt(lBottle,now), false, 0, lBottle ? `<b>${lBottle.d.ml||"?"} ml</b> · ${hm(lBottle.s)}<br>${milkTxt(lBottle)}` : "")}
       ${gridBtn("sleep","😴", sleepNow?"Miega":sleepRun?"Miegas ⏸":"Miegas", sleepRun ? `prabudo ${hm(sleepRun.d.p)}` : lSleep ? `budri ${dur(now-lSleep.e)}` : "dar nėra", sleepNow, sleepRun?.s,
           sleepRun ? `nuo ${hm(sleepRun.s)}` : lSleep ? `<b>${dur(activeMs(lSleep))}</b><br>${hm(lSleep.s)}–${hm(lSleep.e)}` : "")}
-      ${gridBtn("pump","🥛","Nutraukimas", sinceTxt(lPump,now), !!pumpRun, pumpRun?.s, pumpRun ? `nuo ${hm(pumpRun.s)}` : lPump ? `<b>${pumpMl(lPump)} ml</b> · ${hm(lPump.s)}${lPump.d.l||lPump.d.r?`<br>K ${lPump.d.l||0} · D ${lPump.d.r||0}`:""}` : "")}
       ${gridBtn("diaper","🧷","Sauskelnės", sinceTxt(lDiaper,now), false, 0, lDiaper ? `<b>${describe(lDiaper).d}</b> · ${hm(lDiaper.s)}` : "")}
       ${gridBtn("bath","🛁","Maudynės", lBath ? daysAgo(lBath.s) : "dar nėra", false, 0, lBath ? new Date(lBath.s).toLocaleDateString("lt-LT",{month:"long",day:"numeric"}) : "")}
       ${a.weeks>=17 || lSolid ? gridBtn("solid","🥣","Košė", sinceTxt(lSolid,now), false, 0, lSolid ? esc(lSolid.d.food||"") : "") : ""}
