@@ -1506,6 +1506,30 @@ function startSleep(at, k){
   put({id:uid(), t:"sleep", s:at||Date.now(), e:null, d:{k}});
   toast("Saldžių sapnų 🌙");
 }
+/* A sleep that ended less than 10 min before a new one starts can be continued instead (the gap becomes a pause). */
+const CONTINUE_GAP = 10*MIN;
+function recentSleep(at){
+  const prev = list().filter(e=>e.t==="sleep" && e.e!=null).sort((a,b)=>b.e-a.e)[0];
+  return prev && at >= prev.e && at - prev.e <= CONTINUE_GAP ? prev : null;
+}
+function continueSleep(e, at){
+  const d = e.d = e.d || {}, gap = at - e.e;
+  if(gap > 0) d.pl = (d.pl||[]).concat([[e.e, at]]);
+  e.e = null; delete d.p; delete d.k;
+  put(e); toast(`Miegas tęsiamas · pauzė ${dur(gap)}`);
+}
+function continueSheet(prev, at, k){
+  const gap = at - prev.e;
+  openSheet(`<h3>Tęsti ankstesnį miegą?</h3>
+    <div class="muted small" style="margin:0 0 10px">Ankstesnis miegas baigėsi ${hm(prev.e)} – tik prieš ${dur(gap)} Gal ji tiesiog trumpai prabudo?</div>
+    <div class="big-opts">
+      <button class="opt sug wide" data-c="cont">▶ Taip, tęsti<span>miegas nuo ${hm(prev.s)}, ${hm(prev.e)}–${hm(at)} bus pauzė</span></button>
+      <button class="opt wide" data-c="new">😴 Ne, naujas miegas<span>pradėti nuo ${hm(at)}</span></button>
+    </div>`);
+  $("#sheet").onclick = ev => { const b = ev.target.closest("[data-c]"); if(!b) return;
+    closeSheet();
+    if(b.dataset.c==="cont") continueSleep(prev, at); else startSleep(at, k); };
+}
 function sleepSheet(){
   const run = running().find(e=>e.t==="sleep");
   if(run){
@@ -1537,6 +1561,8 @@ function sleepSheet(){
   let kTouched = false; sh.querySelector("#zK").addEventListener("click", () => kTouched = true);
   $("#zStart").onclick = () => { const at = tpRead(), hh = new Date(at).getHours();
     k = kTouched ? sh.querySelector("#zK .on").dataset.v : ((hh>=21||hh<9) ? "night" : "nap");
+    const prev = recentSleep(at);
+    if(prev){ continueSheet(prev, at, k); return; }
     closeSheet(); startSleep(at, k); };
   $("#zPast").onclick = () => { k = sh.querySelector("#zK .on").dataset.v; const at = tpRead(); editSheet({id:uid(), t:"sleep", s:at, e:Math.min(Date.now(), at+60*MIN), d:{k}}, true); };
 }
