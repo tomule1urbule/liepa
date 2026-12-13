@@ -1973,7 +1973,7 @@ async function shrink(file){
 const blobB64 = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(b); });
 const isVid = id => /^vd/.test(id||"");
 const thumbOf = id => isVid(id) ? id + "p" : id;
-const VCH = 3*1024*1024, MAXV = 200*1024*1024;   // video chunk size / max video size
+const VCH = 3*1024*1024, MAXV = 100*1024*1024;   // video chunk size / max video size
 let vprog = LS.get("lp_vprog", {});               // video id -> next part to upload
 const vurl = {};
 async function videoUrl(id, meta){
@@ -2076,7 +2076,7 @@ function firstSheet(e, isNew){
       const video = /^video\//.test(f.type) || /\.(mov|mp4|m4v|webm|3gp)$/i.test(f.name);
       try{
         if(video){
-          if(f.size > MAXV){ toast("Vaizdo įrašas per didelis (> 200 MB) – rinkitės trumpesnį"); draw(); continue; }
+          if(f.size > MAXV){ toast("Vaizdo įrašas per didelis (> 100 MB) – rinkitės trumpesnį"); draw(); continue; }
           const id = "vd" + uid(), info = await videoInfo(f).catch(() => ({dur:0, poster:null}));
           await pPut(id, new Blob([f], {type: f.type || "video/mp4"}));
           if(info.poster) await pPut(id + "p", info.poster);
@@ -2345,7 +2345,7 @@ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("messa
 });
 /* Automatic updates: compare this page's version with the published one when the app is opened or
    brought back to the screen (iPhone keeps home-screen apps suspended, so a plain reopen isn't enough). */
-const APP_V = "liepa-v50";
+const APP_V = "liepa-v51";
 let lastUpdCheck = 0;
 function applyUpdate(){
   if($("#scrim").classList.contains("show")){ toast("Yra nauja programėlės versija", "Atnaujinti", () => location.reload()); return; }
