@@ -2179,7 +2179,7 @@ function storyEnd(){
   const S = ST, el = $("#story"); S.done = true;
   el.querySelectorAll(".bars b").forEach(b => b.style.width = "100%");
   el.insertAdjacentHTML("beforeend", `<div class="end"><div style="font-size:54px">💛</div><h4>Tai visi jos pirmieji kartai</h4>
-    <div class="muted" style="color:#fff;opacity:.8;margin-bottom:6px">${S.frames.length} ${pl(S.frames.length,["akimirka","akimirkos","akimirkų"])} · kol kas</div>
+    <div class="muted" style="color:#fff;opacity:.8;margin-bottom:6px">${(n=>`${n} ${pl(n,["akimirka","akimirkos","akimirkų"])}`)(new Set(S.frames.map(f=>f.e)).size)} · kol kas</div>
     <button data-s="replay">↺ Žiūrėti iš naujo</button><button data-s="add" class="g">＋ Pridėti naują</button><button data-s="close" class="g">Uždaryti</button></div>`);
 }
 function closeStory(fromPop){
