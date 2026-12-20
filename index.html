@@ -786,6 +786,13 @@ function gridBtn(k, ic, label, sub, live, liveStart, info){
   return `<button class="gb ${k} ${live?"live":""}" data-act-row="${k}"><span class="c">${ic}</span><span class="l">${label}</span>
     <span class="s">${live ? `<span class="tick2" data-s="${liveStart}">${clock(Date.now()-liveStart)}</span>` : sub}</span>${info?`<span class="i">${info}</span>`:""}</button>`;
 }
+const QU = {sp:{l:"Šaukšteliai", q:[1,2,3,5,8,10]}, bowl:{l:"Dubenėlis", q:[0.25,0.5,0.75,1,1.5]}, g:{l:"Gramai", q:[30,50,80,100,150]}};
+const frac = v => { const w = Math.floor(v), r = Math.round((v-w)*4); return (w||!r ? String(w) : "") + (["","¼","½","¾"][r]||""); };
+function qtyTxt(d){ const v = +d?.qty; if(!v) return "";
+  if(d.u==="bowl") return v===1 ? "1 dubenėlis" : Number.isInteger(v) && v>1 ? `${v} ${pl(v,["dubenėlis","dubenėliai","dubenėlių"])}` : `${frac(v)} dubenėlio`;
+  if(d.u==="g") return `${v} g`;
+  return `${frac(v)} ${Number.isInteger(v) ? pl(v,["šaukštelis","šaukšteliai","šaukštelių"]) : "šaukštelio"}`; }
+const solidTxt = d => [d?.food||"", qtyTxt(d)].filter(Boolean).join(" · ");
 function milkTxt(f){ const d = f.d; return d.milk==="formula" ? "mišinys" : d.milk==="mix" ? `${+d.bm||0} pienas + ${+d.fm||0} miš.` : "mamos pienas"; }
 let dayX = false, dayXSec = null;
 function cmp(v, avg, unit, fmt){ // comparison vs 7-day average
@@ -840,7 +847,7 @@ function renderDayX(){
     ["Vid. tarpas", gaps.length?dur(avgOf(gaps)):"—", `norma ${String(N.gap[0]).replace(".",",")}–${String(N.gap[1]).replace(".",",")} val.`],
     ["Ilgiausias tarpas", gaps.length?dur(Math.max(...gaps)):"—", F.length&&isToday?`nuo paskutinio: ${dur(now-F[F.length-1].s)}`:""]
   ]);
-  if(F.length) h += `<div class="card" style="margin-top:8px"><div style="font-weight:700;margin-bottom:4px">Maitinimų laikai</div>${F.map((f,i)=>`<div class="srow" data-edit="${f.id}"><span class="sdot feed"></span><b>${hm(f.s)}</b> ${f.d.m==="bottle"?`${f.d.ml||"?"} ml · ${milkTxt(f)}`:f.d.m==="breast"?`krūtis ${dur(breastTimes(f).tot)}`:`košė ${esc(f.d.food||"")}`}${i?` <span class="muted">· po ${dur(f.s-F[i-1].s)}</span>`:""}</div>`).join("")}</div>`;
+  if(F.length) h += `<div class="card" style="margin-top:8px"><div style="font-weight:700;margin-bottom:4px">Maitinimų laikai</div>${F.map((f,i)=>`<div class="srow" data-edit="${f.id}"><span class="sdot feed"></span><b>${hm(f.s)}</b> ${f.d.m==="bottle"?`${f.d.ml||"?"} ml · ${milkTxt(f)}`:f.d.m==="breast"?`krūtis ${dur(breastTimes(f).tot)}`:`košė ${esc(solidTxt(f.d))}`}${i?` <span class="muted">· po ${dur(f.s-F[i-1].s)}</span>`:""}</div>`).join("")}</div>`;
 
   /* ---- DIAPERS ---- */
   const D = s.diapers.slice().sort((x,y)=>x.s-y.s);
@@ -883,7 +890,7 @@ function renderHome(){
       ${firstTile()}
       ${gridBtn("diaper","🧷","Sauskelnės", sinceTxt(lDiaper,now), false, 0, lDiaper ? `<b>${describe(lDiaper).d}</b> · ${hm(lDiaper.s)}` : "")}
       ${gridBtn("bath","🛁","Maudynės", lBath ? daysAgo(lBath.s) : "dar nėra", false, 0, lBath ? new Date(lBath.s).toLocaleDateString("lt-LT",{month:"long",day:"numeric"}) : "")}
-      ${a.weeks>=17 || lSolid ? gridBtn("solid","🥣","Košė", sinceTxt(lSolid,now), false, 0, lSolid ? esc(lSolid.d.food||"") : "") : ""}
+      ${a.weeks>=17 || lSolid ? gridBtn("solid","🥣","Košė", sinceTxt(lSolid,now), false, 0, lSolid ? esc(solidTxt(lSolid.d)) : "") : ""}
     </div>`;
   }
 
@@ -952,7 +959,7 @@ function describe(e){
     if(d.m==="breast"){ const bt = breastTimes(e);
       return {t:"Maitinimas krūtimi", d:[bt.l?`K ${dur(bt.l)}`:"", bt.r?`D ${dur(bt.r)}`:"", bt.b?`abi ${dur(bt.b)}`:""].filter(Boolean).join(" · ") || sideTxt(d.side)}; }
     if(d.m==="bottle") return {t:"Buteliukas", d:`${d.ml||"?"} ml · ${d.milk==="formula"?"mišinys":d.milk==="mix"?`${+d.bm||0} pienas + ${+d.fm||0} mišinys`:"motinos pienas"}`};
-    return {t:"Papildomas maistas", d:d.food||""};
+    return {t:"Papildomas maistas", d:solidTxt(d)};
   }
   if(e.t==="sleep"){ const pz = pauseMs(e), n = pauses(e).length;
     return {t:kindOf(e)==="night"?"Nakties miegas":"Pogulis", d:(e.e?dur(activeMs(e)):paused(e)?"pauzė":"vyksta")+(n&&pz>=MIN?` · ${n} ${pl(n,["pabudimas","pabudimai","pabudimų"])} (${dur(pz)})`:"")}; }
@@ -1694,7 +1701,13 @@ function editSheet(e, isNew){
       <div><label class="f">Mišinys, ml</label><input class="in" id="xFm" type="number" inputmode="numeric" value="${esc(d.fm??"")}"></div></div>
       <label class="f">Kas buteliuke</label><div class="seg" id="xMilk"><button data-v="breast" class="${d.milk!=="formula"&&d.milk!=="mix"?"on":""}">Motinos pienas</button><button data-v="formula" class="${d.milk==="formula"?"on":""}">Mišinys</button><button data-v="mix" class="${d.milk==="mix"?"on":""}">Abu</button></div>`;
   }
-  if(e.t==="feed" && d.m==="solid") f += `<label class="f">Ką valgė</label><input class="in" id="xFood" placeholder="pvz. moliūgų tyrelė" value="${esc(d.food)}">`;
+  if(e.t==="feed" && d.m==="solid"){
+    const u0 = d.u || (isNew && lastOf("feed", x=>x.d?.m==="solid" && x.d?.u)?.d.u) || "sp";
+    f += `<label class="f">Ką valgė</label><input class="in" id="xFood" placeholder="pvz. moliūgų tyrelė" value="${esc(d.food)}">
+      <label class="f">Kiekis</label><div class="seg" id="xU">${Object.entries(QU).map(([k,o])=>`<button data-v="${k}" class="${k===u0?"on":""}">${o.l}</button>`).join("")}</div>
+      <input class="in" id="xQty" type="number" inputmode="decimal" step="any" min="0" style="margin-top:8px" placeholder="kiekis" value="${esc(d.qty??"")}">
+      <div class="chips" id="xQc"></div>`;
+  }
   if(e.t==="sleep") f += `<label class="f" hidden>Miego tipas</label><div class="seg" id="xK" hidden><button data-v="nap" class="${d.k!=="night"?"on":""}">Pogulis</button><button data-v="night" class="${d.k==="night"?"on":""}">Nakties miegas</button></div>`;
   if(e.t==="pump"){
     const lp = lastOf("pump", x=>x.id!==e.id && x.e);
@@ -1723,9 +1736,14 @@ function editSheet(e, isNew){
   openSheet(`<h3>${title}</h3>${f}<div class="btns">${isNew?"":`<button class="btn del" id="xDel">Ištrinti</button>`}<button class="btn" id="xCancel">Atšaukti</button><button class="btn pri" id="xSave">Išsaugoti</button></div>`);
   const sheet = $("#sheet");
   if(quick) tpWire();
+  const qChips = () => { const u = sheet.querySelector("#xU .on")?.dataset.v || "sp";
+    $("#xQc").innerHTML = QU[u].q.map(v=>`<button type="button" data-q="${v}">${u==="g" ? v+" g" : frac(v)}</button>`).join("");
+    $("#xQty").step = u==="g" ? "10" : "any"; };
+  if($("#xQc")){ qChips(); $("#xQc").onclick = ev => { const b = ev.target.closest("button[data-q]"); if(b) $("#xQty").value = b.dataset.q; }; }
   sheet.onclick = ev => { const b = ev.target.closest(".seg button"); if(!b || b.parentNode.id==="tpAgo") return; b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b));
     if(b.parentNode.id==="xAgo") $("#xS").value = toInput(Date.now() - (+b.dataset.v)*MIN);
     if(b.parentNode.id==="xPMode"){ const m = b.dataset.v==="both"; $("#xPSep").classList.toggle("hide", m); $("#xPBoth").classList.toggle("hide", !m); }
+    if(b.parentNode.id==="xU"){ $("#xQty").value = ""; qChips(); }
     if(b.parentNode.id==="xMilk"){ const m = b.dataset.v==="mix"; $("#xOne").classList.toggle("hide", m); $("#xTwo").classList.toggle("hide", !m); } };
   const segv = id => sheet.querySelector(`#${id} .on`)?.dataset.v;
   $("#xCancel").onclick = closeSheet;
@@ -1739,7 +1757,8 @@ function editSheet(e, isNew){
     if(e.t==="feed" && d.m==="bottle"){ d.milk = segv("xMilk");
       if(d.milk==="mix"){ d.bm = +$("#xBm").value||0; d.fm = +$("#xFm").value||0; d.ml = d.bm + d.fm || ""; }
       else { d.ml = +$("#xMl").value || ""; delete d.bm; delete d.fm; } }
-    if(e.t==="feed" && d.m==="solid") d.food = $("#xFood").value.trim();
+    if(e.t==="feed" && d.m==="solid"){ d.food = $("#xFood").value.trim(); d.u = segv("xU") || "sp";
+      const q = +String($("#xQty").value).replace(",",".") || 0; if(q > 0) d.qty = Math.round(q*100)/100; else delete d.qty; }
     if(e.t==="sleep") d.k = kindOf({...e, d});
     if(e.t==="pump"){ if(segv("xPMode")==="both"){ d.ml = +$("#xPB").value || ""; d.l = ""; d.r = ""; } else { d.l = +$("#xPL").value || ""; d.r = +$("#xPR").value || ""; delete d.ml; } }
     if(e.t==="diaper"){ d.w = $("#xW").checked; d.p = $("#xP").checked; }
@@ -2345,7 +2364,7 @@ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("messa
 });
 /* Automatic updates: compare this page's version with the published one when the app is opened or
    brought back to the screen (iPhone keeps home-screen apps suspended, so a plain reopen isn't enough). */
-const APP_V = "liepa-v52";
+const APP_V = "liepa-v54";
 let lastUpdCheck = 0;
 function applyUpdate(){
   if($("#scrim").classList.contains("show")){ toast("Yra nauja programėlės versija", "Atnaujinti", () => location.reload()); return; }
